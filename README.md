@@ -4,7 +4,7 @@
 
 [![Curriculum Tests](https://github.com/blockfuselabs/python-agentic-ai-workshop-2027/actions/workflows/ci.yml/badge.svg)](https://github.com/blockfuselabs/python-agentic-ai-workshop-2027/actions/workflows/ci.yml)
 
-This repository contains the complete open-source curriculum, hands-on coding exercises, starter templates, reference solutions, automated `pytest` test suites, instructor slide decks (interactive HTML + 16:9 PDFs), and a printable participant workbook PDF for the **Python and Agentic AI Workshop 2027**.
+This repository contains the complete open-source curriculum, hands-on coding exercises, starter templates, reference solutions, automated `pytest` test suites, instructor slide decks (16:9 PDFs), and a printable participant workbook PDF for the **Python and Agentic AI Workshop 2027**.
 
 The workshop is a free, two-day, in-person program for 40 aspiring developers, university students, recent graduates, and early-career technologists in Jos and surrounding communities in North-Central Nigeria. Complete beginners are welcome, and the workshop targets at least 50% female participation and at least 80% project completion.
 
@@ -22,7 +22,7 @@ The workshop is a free, two-day, in-person program for 40 aspiring developers, u
 | --- | --- | --- |
 | Day 1 Presentation Deck | [PDF](slides/day1-python-fundamentals.pdf) | 12 widescreen slides covering Python syntax, data structures, functions, debugging, and APIs |
 | Day 2 Presentation Deck | [PDF](slides/day2-agentic-ai-python.pdf) | 12 widescreen slides covering LLM clients, tool calling, agent loops, pytest, and GitHub publishing |
-| Participant Exercise Workbook | [Printable A4 PDF](workbook/python-agentic-ai-workbook-2027.pdf) · [HTML Source](workbook/python-agentic-ai-workbook-2027.html) | Print-ready lab guide with exercises, setup steps, cheat sheets, and two-day schedule |
+| Participant Exercise Workbook | [Printable A4 PDF](workbook/python-agentic-ai-workbook-2027.pdf) | Print-ready lab guide with exercises, setup steps, cheat sheets, and two-day schedule |
 
 ## Curriculum Map
 
