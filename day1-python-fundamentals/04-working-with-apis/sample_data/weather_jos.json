@@ -1,0 +1,17 @@
+{
+  "city": "Jos, Nigeria",
+  "latitude": 9.8965,
+  "longitude": 8.8583,
+  "timezone": "Africa/Lagos",
+  "current": {
+    "temperature_2m": 24.5,
+    "wind_speed_10m": 11.2,
+    "relative_humidity_2m": 64
+  },
+  "daily": {
+    "time": ["2027-06-11", "2027-06-12", "2027-06-13"],
+    "temperature_2m_max": [27.4, 26.8, 28.1],
+    "temperature_2m_min": [17.8, 17.2, 18.0],
+    "precipitation_probability_max": [60, 45, 30]
+  }
+}
