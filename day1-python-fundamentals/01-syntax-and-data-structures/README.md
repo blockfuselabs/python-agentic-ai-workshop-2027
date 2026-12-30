@@ -1,9 +1,9 @@
-# Module 1.1: Python Syntax & Data Structures
+# Module 1.1: Syntax, Strings & Core Data Structures
 
-- **Duration:** 60 minutes (following the 30-minute [Module 0 First Steps Warmup](../00-python-first-steps) inside the first 90-minute morning block)
-- **Prerequisite:** Complete [Module 0: Your First 30 Minutes of Python](../00-python-first-steps) if you have never written Python before!
+- **Duration:** 60 minutes (following the 30-minute [Module 0: Introduction to Python](../00-introduction-to-python) inside the first 90-minute morning session)
+- **Prerequisite:** Complete [Module 0: Introduction to Python](../00-introduction-to-python) if you have no prior Python experience.
 
-> **New to Python?** Do not start here cold. Open [`00-python-first-steps/`](../00-python-first-steps) first to practice `print()`, variables, strings, `if/else`, `for` loops, and your very first function with zero extra setup. Already know basic Python? Jump right in below!
+> **New to Python?** Start with [`00-introduction-to-python/`](../00-introduction-to-python) first to practice variables, strings, conditionals, loops, and basic functions before moving into automated `pytest` labs. Learners already familiar with Python basics can start directly below.
 
 ## Learning Objectives
 
@@ -14,9 +14,9 @@ By the end of this module, you will be able to:
 3. Deduplicate and query tags using sets (`set`).
 4. Verify your own functions using `pytest`.
 
-## Scenario: Jos Python Community Directory
+## Scenario: Python Community Member Directory
 
-You are building a simple member directory for a local Python study group in Jos. Each member record stores a cleaned full name, email address, learning track, and a sorted list of unique skills.
+You are building a member directory for a local Python user group or study cohort. Each member record stores a cleaned full name, email address, learning track, and a sorted list of unique skills.
 
 ## Your Tasks
 

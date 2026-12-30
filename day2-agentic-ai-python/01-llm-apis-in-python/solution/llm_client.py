@@ -77,7 +77,7 @@ class MockLLMClient:
         else:
             body = {
                 "topic": "general",
-                "reply": "Welcome to the Python and Agentic AI Workshop in Jos. Ask about Python or AI agents.",
+                "reply": "Welcome to the Python and Agentic AI Workshop. Ask about Python fundamentals or AI agent design.",
             }
         return json.dumps(body)
 

@@ -51,7 +51,7 @@ def test_mock_llm_client_returns_deterministic_structured_json():
     client = llm.MockLLMClient()
     py_data = llm.parse_json_response(client.complete(llm.build_messages("Tutor", "Give a Python tip")))
     agent_data = llm.parse_json_response(client.complete(llm.build_messages("Tutor", "How does an agent work?")))
-    general_data = llm.parse_json_response(client.complete(llm.build_messages("Tutor", "Hello from Jos")))
+    general_data = llm.parse_json_response(client.complete(llm.build_messages("Tutor", "Hello workshop")))
 
     assert py_data["topic"] == "python"
     assert agent_data["topic"] == "agent"

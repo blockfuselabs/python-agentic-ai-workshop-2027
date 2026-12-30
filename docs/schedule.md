@@ -12,8 +12,8 @@
 | Time (WAT) | Session | Format | Instructional Time |
 | --- | --- | --- | --- |
 | 08:30 - 09:00 | Registration, coffee, laptop setup check, Code of Conduct welcome | Logistics | Excluded |
-| 09:00 - 09:30 | **Module 0.0 (Beginner Warmup):** First Python Script, Variables, `if`, `for`, First Function | 5 min intro + 25 min gentle hands-on | 0.5 hrs |
-| 09:30 - 10:30 | **Module 1.1:** Python Syntax, Strings, Lists, Dicts, and Sets | 20 min talk + 40 min hands-on lab | 1.0 hrs |
+| 09:00 - 09:30 | **Module 0.0:** Introduction to Python (Variables, Strings, Conditionals, Loops, Functions) | 5 min intro + 25 min guided practice | 0.5 hrs |
+| 09:30 - 10:30 | **Module 1.1:** Syntax, Strings, Lists, Dictionaries, and Sets | 20 min talk + 40 min hands-on lab | 1.0 hrs |
 | 10:30 - 10:45 | Morning tea break | Break | Excluded |
 | 10:45 - 12:15 | **Module 1.2:** Control Flow, Loops, Functions, and Modular Design | 20 min talk + 70 min hands-on lab | 1.5 hrs |
 | 12:15 - 13:15 | Lunch & community networking | Break | Excluded |

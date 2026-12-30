@@ -318,7 +318,7 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
         </thead>
         <tbody>
           <tr><td>08:30</td><td>Check-in, setup help &amp; welcome</td><td>-</td></tr>
-          <tr><td>09:00</td><td><strong>0.0 + 1.1</strong> First Steps &amp; Data Structures</td><td>65m</td></tr>
+          <tr><td>09:00</td><td><strong>0.0 + 1.1</strong> Intro to Python &amp; Data Structures</td><td>65m</td></tr>
           <tr><td>10:30</td><td>Tea break (15m)</td><td>-</td></tr>
           <tr><td>10:45</td><td><strong>1.2</strong> Control Flow &amp; Functions</td><td>70m</td></tr>
           <tr><td>12:15</td><td>Lunch &amp; networking (60m)</td><td>-</td></tr>
@@ -343,7 +343,7 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
           <tr><td>12:15</td><td>Lunch &amp; mentor tables (60m)</td><td>-</td></tr>
           <tr><td>13:15</td><td><strong>2.3</strong> Agent Workflow Loop</td><td>70m</td></tr>
           <tr><td>14:45</td><td>Break (15m)</td><td>-</td></tr>
-          <tr><td>15:00</td><td><strong>2.4</strong> Capstone &amp; GitHub Ship</td><td>65m</td></tr>
+          <tr><td>15:00</td><td><strong>2.4</strong> Capstone &amp; Open-Source Release</td><td>65m</td></tr>
           <tr><td>16:30</td><td>Lightning project demos</td><td>-</td></tr>
         </tbody>
       </table>
@@ -356,19 +356,19 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
 
   <div class="card card-gold">
     <div class="lab-header">
-      <h3>Module 0.0: Your First 30 Minutes of Python (Complete Beginner Warmup)</h3>
-      <span class="lab-tag">30 min · Zero Experience Needed</span>
+      <h3>Module 0.0: Introduction to Python (Beginner Orientation)</h3>
+      <span class="lab-tag">30 min · Beginner Entry</span>
     </div>
-    <p><strong>Folder:</strong> <code>day1-python-fundamentals/00-python-first-steps/starter/</code> (run with plain <code>python3</code>, no pytest flags yet!)</p>
+    <p><strong>Folder:</strong> <code>day1-python-fundamentals/00-introduction-to-python/starter/</code> (run directly with <code>python3</code>)</p>
     <ul class="checklist">
-      <li><code>01_hello_and_variables.py</code> &amp; <code>02_strings_and_numbers.py</code>: Print greetings, clean strings, and do math.</li>
-      <li><code>03_if_and_loops.py</code> &amp; <code>04_lists_dicts_functions.py</code>: Write your first <code>if/else</code>, <code>for</code> loop, dict, and <code>def</code> function.</li>
+      <li><code>01_variables_and_output.py</code> &amp; <code>02_strings_and_arithmetic.py</code>: Variables, f-strings, string methods, and arithmetic.</li>
+      <li><code>03_conditionals_and_loops.py</code> &amp; <code>04_collections_and_functions.py</code>: <code>if/else</code>, <code>for</code> loops, dicts, and <code>def</code> functions.</li>
     </ul>
   </div>
 
   <div class="card card-day1">
     <div class="lab-header">
-      <h3>Lab 1.1: Jos Python Community Directory</h3>
+      <h3>Lab 1.1: Python Community Member Directory</h3>
       <span class="lab-tag">60 min · 40m Hands-On</span>
     </div>
     <p><strong>File to edit:</strong> <code>day1-python-fundamentals/01-syntax-and-data-structures/starter/directory.py</code></p>
@@ -385,16 +385,16 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
 
   <div class="card card-day1">
     <div class="lab-header">
-      <h3>Lab 1.2: Student Weekly Budget Tracker (NGN)</h3>
+      <h3>Lab 1.2: Weekly Expense &amp; Budget Tracker</h3>
       <span class="lab-tag">90 min · 70m Hands-On</span>
     </div>
     <p><strong>File to edit:</strong> <code>day1-python-fundamentals/02-control-flow-and-functions/starter/budget_tracker.py</code></p>
-    <p>Write small pure functions with conditionals and loops to track student expenses in Nigerian Naira and classify budget health.</p>
+    <p>Write small pure functions with conditionals and loops to track expenses in any currency code and classify budget health.</p>
     <ul class="checklist">
       <li><code>add_expense(expenses, category, amount, note)</code>: Reject blank category or <code>amount &lt;= 0</code> with <code>ValueError</code>.</li>
       <li><code>total_spent(expenses)</code> &amp; <code>totals_by_category(expenses)</code>: Aggregate totals rounded to 2 decimal places.</li>
       <li><code>budget_status(spent, weekly_limit)</code>: Return <code>"over_budget"</code>, <code>"warning"</code> (&gt;=80%), or <code>"on_track"</code>.</li>
-      <li><code>largest_expense(expenses)</code> &amp; <code>format_summary(expenses, weekly_limit)</code>: Handle empty lists and format report.</li>
+      <li><code>largest_expense(expenses)</code> &amp; <code>format_summary(expenses, weekly_limit, currency)</code>: Format summary cleanly.</li>
     </ul>
     <pre class="cmd">WORKSHOP_MODE=starter pytest day1-python-fundamentals/02-control-flow-and-functions</pre>
   </div>
@@ -404,11 +404,11 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
 
   <div class="card card-day1">
     <div class="lab-header">
-      <h3>Lab 1.3: Debugging Five Bugs in an Assessment Grader</h3>
+      <h3>Lab 1.3: Debugging Five Defects in an Assessment Grader</h3>
       <span class="lab-tag">90 min · 70m Hands-On</span>
     </div>
     <p><strong>File to edit:</strong> <code>day1-python-fundamentals/03-error-handling-and-debugging/starter/buggy_grades.py</code></p>
-    <p>Run pytest first to inspect real Python tracebacks, then squash all five bugs cleanly using specific exception handling.</p>
+    <p>Run pytest first to inspect real Python tracebacks, then resolve all five defects cleanly using specific exception handling.</p>
     <ul class="checklist">
       <li><strong>Bug 1 (<code>parse_score</code>):</strong> Catch <code>ValueError</code>/<code>TypeError</code> and return <code>None</code> outside 0 to 100.</li>
       <li><strong>Bug 2 (<code>average_score</code>):</strong> Prevent <code>ZeroDivisionError</code> on an empty score list by returning <code>0.0</code>.</li>
@@ -421,11 +421,11 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
 
   <div class="card card-day1">
     <div class="lab-header">
-      <h3>Lab 1.4: Jos Weather Briefing CLI (JSON &amp; HTTP APIs)</h3>
+      <h3>Lab 1.4: Weather Briefing CLI (JSON &amp; HTTP APIs)</h3>
       <span class="lab-tag">90 min · 65m Hands-On</span>
     </div>
     <p><strong>File to edit:</strong> <code>day1-python-fundamentals/04-working-with-apis/starter/weather_cli.py</code></p>
-    <p>Parse nested JSON payloads and fetch HTTP API data with timeouts and an automatic offline fallback to <code>sample_data/weather_jos.json</code>.</p>
+    <p>Parse nested JSON payloads and fetch HTTP API data with timeouts and an automatic offline fallback to <code>sample_data/weather_sample.json</code>.</p>
     <ul class="checklist">
       <li><code>load_local_weather(path)</code> &amp; <code>fetch_json(url, timeout)</code>: Read JSON from disk or HTTP cleanly.</li>
       <li><code>get_weather_data(url, fallback_path)</code>: Return <code>(payload, "live")</code> or <code>(payload, "offline_fallback")</code>.</li>
@@ -436,7 +436,7 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
 
   <div class="card card-soft">
     <h3>Day 1 Afternoon Check-In &amp; Stretch Goal</h3>
-    <p>Add <code>recommend_outfit(current_temp_c, rain_chance)</code> in Lab 1.4 to suggest an umbrella when rain chance is 50% or higher and a light jacket when Jos temperatures drop below 20 C.</p>
+    <p>Add <code>recommend_outfit(current_temp_c, rain_chance)</code> in Lab 1.4 to suggest an umbrella when rain chance is 50% or higher and a light jacket when temperatures drop below 20 C.</p>
     <div class="note-box">Afternoon notes &amp; Day 1 takeaways:</div>
   </div>
 
@@ -563,7 +563,7 @@ git push -u origin main</pre>
   </div>
 
   <div class="card card-gold">
-    <h3>Day 2 GitHub Capstone Ship Checklist</h3>
+    <h3>Day 2 Open-Source Capstone Release Checklist</h3>
     <ul class="checklist">
       <li>All unit tests pass locally when running <code>pytest</code>.</li>
       <li>Your repository has a clean <code>.gitignore</code> excluding <code>.venv/</code>, <code>__pycache__/</code>, and <code>.env</code>.</li>

@@ -52,17 +52,18 @@ def largest_expense(expenses: list[dict]) -> dict | None:
     return max(expenses, key=lambda item: item["amount"])
 
 
-def format_summary(expenses: list[dict], weekly_limit: float) -> str:
-    """Format a multi-line budget summary report in NGN."""
+def format_summary(expenses: list[dict], weekly_limit: float, currency: str = "USD") -> str:
+    """Format a multi-line budget summary report using the given currency code."""
     spent = total_spent(expenses)
     status = budget_status(spent, weekly_limit)
     remaining = round(weekly_limit - spent, 2)
     by_category = totals_by_category(expenses)
+    code = currency.strip().upper() or "USD"
 
     lines = [
         "Weekly Budget Summary",
-        f"Total Spent: NGN {spent:,.2f} / NGN {weekly_limit:,.2f}",
-        f"Remaining: NGN {remaining:,.2f}",
+        f"Total Spent: {code} {spent:,.2f} / {code} {weekly_limit:,.2f}",
+        f"Remaining: {code} {remaining:,.2f}",
         f"Status: {status}",
         "By Category:",
     ]
@@ -70,13 +71,13 @@ def format_summary(expenses: list[dict], weekly_limit: float) -> str:
         lines.append("  (no expenses recorded)")
     else:
         for category in sorted(by_category):
-            lines.append(f"  - {category}: NGN {by_category[category]:,.2f}")
+            lines.append(f"  - {category}: {code} {by_category[category]:,.2f}")
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
     week_expenses: list[dict] = []
-    add_expense(week_expenses, "Food", 3500, "Lunch near campus")
-    add_expense(week_expenses, "Transport", 1200, "Bus to Blockfuse Labs")
-    add_expense(week_expenses, "Data", 2000, "Weekly mobile bundle")
-    print(format_summary(week_expenses, weekly_limit=10000))
+    add_expense(week_expenses, "Food", 35.0, "Lunch near campus")
+    add_expense(week_expenses, "Transport", 12.0, "Weekly bus pass")
+    add_expense(week_expenses, "Data", 20.0, "Mobile internet plan")
+    print(format_summary(week_expenses, weekly_limit=100.0, currency="USD"))

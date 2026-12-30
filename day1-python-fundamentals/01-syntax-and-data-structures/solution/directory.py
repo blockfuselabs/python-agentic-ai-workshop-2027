@@ -1,4 +1,4 @@
-"""Module 1.1 Reference Solution: Jos Python Community Directory."""
+"""Module 1.1 Reference Solution: Python Community Member Directory."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Module 1.4 Reference Solution: Jos Weather Briefing CLI."""
+"""Module 1.4 Reference Solution: Weather Briefing CLI (JSON & HTTP APIs)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-SAMPLE_PATH = Path(__file__).resolve().parents[1] / "sample_data" / "weather_jos.json"
+SAMPLE_PATH = Path(__file__).resolve().parents[1] / "sample_data" / "weather_sample.json"
 DEFAULT_API_URL = (
     "https://api.open-meteo.com/v1/forecast"
     "?latitude=9.8965&longitude=8.8583"
@@ -69,7 +69,7 @@ def extract_forecast_days(payload: dict) -> list[dict]:
 
 def format_weather_brief(payload: dict, source: str = "live") -> str:
     """Format a multi-line weather briefing for workshop participants."""
-    city = payload.get("city", "Jos, Nigeria")
+    city = payload.get("city", "Unknown City")
     current = payload.get("current", {})
     temp = current.get("temperature_2m", "N/A")
     humidity = current.get("relative_humidity_2m", "N/A")

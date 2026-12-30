@@ -44,15 +44,15 @@ def largest_expense(expenses: list[dict]) -> dict | None:
     raise NotImplementedError("Complete largest_expense")
 
 
-def format_summary(expenses: list[dict], weekly_limit: float) -> str:
-    """Format a multi-line budget summary report in NGN."""
+def format_summary(expenses: list[dict], weekly_limit: float, currency: str = "USD") -> str:
+    """Format a multi-line budget summary report using the given currency code."""
     # TODO: Combine total_spent, budget_status, and totals_by_category into readable text.
     raise NotImplementedError("Complete format_summary")
 
 
 if __name__ == "__main__":
     week_expenses: list[dict] = []
-    add_expense(week_expenses, "Food", 3500, "Lunch near campus")
-    add_expense(week_expenses, "Transport", 1200, "Bus to Blockfuse Labs")
-    add_expense(week_expenses, "Data", 2000, "Weekly mobile bundle")
-    print(format_summary(week_expenses, weekly_limit=10000))
+    add_expense(week_expenses, "Food", 35.0, "Lunch near campus")
+    add_expense(week_expenses, "Transport", 12.0, "Weekly bus pass")
+    add_expense(week_expenses, "Data", 20.0, "Mobile internet plan")
+    print(format_summary(week_expenses, weekly_limit=100.0, currency="USD"))

@@ -30,20 +30,20 @@ The workshop is a free, two-day, in-person program for 40 aspiring developers, u
 
 | Module | Duration | Hands-On | Topic | Lab Directory |
 | --- | --- | --- | --- | --- |
-| 0.0 | 30 min | 25 min | **Complete Beginner Warmup:** `print()`, variables, strings, `if`/`for`, first `def` | [`day1-python-fundamentals/00-python-first-steps`](day1-python-fundamentals/00-python-first-steps) |
-| 1.1 | 60 min | 40 min | Python syntax, strings, lists, dictionaries, and sets | [`day1-python-fundamentals/01-syntax-and-data-structures`](day1-python-fundamentals/01-syntax-and-data-structures) |
-| 1.2 | 90 min | 70 min | Conditionals, loops, modular functions, and CLI logic | [`day1-python-fundamentals/02-control-flow-and-functions`](day1-python-fundamentals/02-control-flow-and-functions) |
-| 1.3 | 90 min | 70 min | Reading tracebacks, exception handling, and debugging broken code | [`day1-python-fundamentals/03-error-handling-and-debugging`](day1-python-fundamentals/03-error-handling-and-debugging) |
-| 1.4 | 90 min | 65 min | JSON parsing and consuming HTTP APIs with offline fallback | [`day1-python-fundamentals/04-working-with-apis`](day1-python-fundamentals/04-working-with-apis) |
+| 0.0 | 30 min | 25 min | **Introduction to Python:** variables, strings, conditionals, loops, and functions | [`day1-python-fundamentals/00-introduction-to-python`](day1-python-fundamentals/00-introduction-to-python) |
+| 1.1 | 60 min | 40 min | Syntax, strings, lists, dictionaries, and sets | [`day1-python-fundamentals/01-syntax-and-data-structures`](day1-python-fundamentals/01-syntax-and-data-structures) |
+| 1.2 | 90 min | 70 min | Control flow, modular functions, and expense tracking | [`day1-python-fundamentals/02-control-flow-and-functions`](day1-python-fundamentals/02-control-flow-and-functions) |
+| 1.3 | 90 min | 70 min | Exception handling, tracebacks, and debugging | [`day1-python-fundamentals/03-error-handling-and-debugging`](day1-python-fundamentals/03-error-handling-and-debugging) |
+| 1.4 | 90 min | 65 min | JSON parsing and HTTP APIs with offline fallback | [`day1-python-fundamentals/04-working-with-apis`](day1-python-fundamentals/04-working-with-apis) |
 
 ### Day 2: Building AI Agents with Python (6 Hours)
 
 | Module | Duration | Hands-On | Topic | Lab Directory |
 | --- | --- | --- | --- | --- |
-| 2.1 | 90 min | 65 min | Prompt design and clean Python LLM clients (Mock + Live) | [`day2-agentic-ai-python/01-llm-apis-in-python`](day2-agentic-ai-python/01-llm-apis-in-python) |
-| 2.2 | 90 min | 70 min | Building validated Python tools and a tool registry | [`day2-agentic-ai-python/02-tools-and-function-calling`](day2-agentic-ai-python/02-tools-and-function-calling) |
-| 2.3 | 90 min | 70 min | Implementing a bounded Plan-Act-Observe agent loop | [`day2-agentic-ai-python/03-agent-workflow`](day2-agentic-ai-python/03-agent-workflow) |
-| 2.4 | 90 min | 65 min | Capstone: building, testing with `pytest`, and publishing on GitHub | [`day2-agentic-ai-python/04-testing-and-github-capstone`](day2-agentic-ai-python/04-testing-and-github-capstone) |
+| 2.1 | 90 min | 65 min | LLM APIs, structured prompts, and Mock/Live clients | [`day2-agentic-ai-python/01-llm-apis-in-python`](day2-agentic-ai-python/01-llm-apis-in-python) |
+| 2.2 | 90 min | 70 min | Tool calling, input validation, and tool registries | [`day2-agentic-ai-python/02-tools-and-function-calling`](day2-agentic-ai-python/02-tools-and-function-calling) |
+| 2.3 | 90 min | 70 min | Bounded Plan-Act-Observe agent execution loops | [`day2-agentic-ai-python/03-agent-workflow`](day2-agentic-ai-python/03-agent-workflow) |
+| 2.4 | 90 min | 65 min | Capstone: testing with `pytest` and open-source publishing | [`day2-agentic-ai-python/04-testing-and-github-capstone`](day2-agentic-ai-python/04-testing-and-github-capstone) |
 
 ## Quick Start
 

@@ -67,10 +67,13 @@ def test_largest_expense_handles_empty_and_non_empty():
 
 def test_format_summary_contains_key_sections():
     items: list[dict] = []
-    tracker.add_expense(items, "data", 2000)
-    tracker.add_expense(items, "food", 3000)
-    report = tracker.format_summary(items, weekly_limit=10000)
-    assert "NGN 5,000.00" in report
+    tracker.add_expense(items, "data", 20.0)
+    tracker.add_expense(items, "food", 30.0)
+    report = tracker.format_summary(items, weekly_limit=100.0, currency="USD")
+    assert "USD 50.00" in report
     assert "Status: on_track" in report
-    assert "- data: NGN 2,000.00" in report
-    assert "- food: NGN 3,000.00" in report
+    assert "- data: USD 20.00" in report
+    assert "- food: USD 30.00" in report
+
+    ngn_report = tracker.format_summary(items, weekly_limit=100.0, currency="NGN")
+    assert "NGN 50.00" in ngn_report

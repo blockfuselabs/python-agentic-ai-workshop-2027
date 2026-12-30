@@ -56,7 +56,7 @@ def test_tool_registry_describes_and_executes_safely():
 
     assert [t["name"] for t in registry.describe_tools()] == ["calculate", "echo"]
     assert registry.execute("calculate", {"expression": "6 * 2"}) == {"ok": True, "result": 12.0}
-    assert registry.execute("echo", {"text": "jos"}) == {"ok": True, "result": "JOS"}
+    assert registry.execute("echo", {"text": "python"}) == {"ok": True, "result": "PYTHON"}
 
     unknown = registry.execute("delete_database", {})
     assert unknown["ok"] is False

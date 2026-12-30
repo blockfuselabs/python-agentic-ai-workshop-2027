@@ -1,4 +1,4 @@
-"""Module 1.4 Starter: Jos Weather Briefing CLI (JSON & HTTP APIs).
+"""Module 1.4 Starter: Weather Briefing CLI (JSON & HTTP APIs).
 
 Complete each TODO below, then run:
     WORKSHOP_MODE=starter pytest day1-python-fundamentals/04-working-with-apis
@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-SAMPLE_PATH = Path(__file__).resolve().parents[1] / "sample_data" / "weather_jos.json"
+SAMPLE_PATH = Path(__file__).resolve().parents[1] / "sample_data" / "weather_sample.json"
 DEFAULT_API_URL = (
     "https://api.open-meteo.com/v1/forecast"
     "?latitude=9.8965&longitude=8.8583"

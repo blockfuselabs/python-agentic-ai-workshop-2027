@@ -481,27 +481,27 @@
         <div class="flow-row">
           <div class="flow-step">
             <span class="step-num">0 + 1.1</span>
-            <h3>First Steps &amp; Data Structures</h3>
-            <p class="metric-sub">09:00 - 10:30 · Gentle 30m zero-experience warmup (<code class="inline">print</code>, <code class="inline">if</code>, <code class="inline">for</code>) then strings, lists, dicts, and sets.</p>
-            <p class="metric-sub"><strong>Build:</strong> First Python Scripts + Directory.</p>
+            <h3>Introduction &amp; Data Structures</h3>
+            <p class="metric-sub">09:00 - 10:30 · Beginner orientation (<code class="inline">print</code>, <code class="inline">if</code>, <code class="inline">for</code>, <code class="inline">def</code>) followed by strings, lists, dicts, and sets.</p>
+            <p class="metric-sub"><strong>Build:</strong> Community Member Directory.</p>
           </div>
           <div class="flow-step">
             <span class="step-num">1.2</span>
             <h3>Control Flow &amp; Functions</h3>
             <p class="metric-sub">10:45 - 12:15 · Conditionals, loops, modular functions, and input validation.</p>
-            <p class="metric-sub"><strong>Build:</strong> Student NGN Budget Tracker.</p>
+            <p class="metric-sub"><strong>Build:</strong> Weekly Expense &amp; Budget Tracker.</p>
           </div>
           <div class="flow-step">
             <span class="step-num">1.3</span>
-            <h3>Errors &amp; Debugging</h3>
-            <p class="metric-sub">13:15 - 14:45 · Reading tracebacks, catching exceptions, fixing edge cases.</p>
-            <p class="metric-sub"><strong>Fix:</strong> 5 Real Bugs in Grader Script.</p>
+            <h3>Exception Handling &amp; Debugging</h3>
+            <p class="metric-sub">13:15 - 14:45 · Reading tracebacks, catching exceptions, resolving edge cases.</p>
+            <p class="metric-sub"><strong>Fix:</strong> Five Defects in Grade Calculator.</p>
           </div>
           <div class="flow-step">
             <span class="step-num">1.4</span>
             <h3>JSON &amp; HTTP APIs</h3>
             <p class="metric-sub">15:00 - 16:30 · Fetching live APIs, parsing nested JSON, offline fallbacks.</p>
-            <p class="metric-sub"><strong>Build:</strong> Jos Weather Briefing CLI.</p>
+            <p class="metric-sub"><strong>Build:</strong> Weather Briefing CLI.</p>
           </div>
         </div>
       </div>
@@ -557,7 +557,7 @@
         <span class="meta-right">65 Minutes Guided Coding</span>
       </div>
       <div class="slide-body">
-        <h2>Lab 1.1: Jos Python Community Directory</h2>
+        <h2>Lab 1.1: Python Community Member Directory</h2>
         <div class="grid-2">
           <div class="card">
             <h3>Functions to Complete in <code class="inline">starter/directory.py</code></h3>
@@ -579,7 +579,7 @@
         </div>
       </div>
       <div class="footer">
-        <span>Need help? Raise your hand and a mentor will pair with you right away</span>
+        <span>Mentors are available throughout every hands-on lab for pair debugging and code review</span>
         <span>05 / 12</span>
       </div>
     </section>
@@ -632,7 +632,7 @@
         <span class="meta-right">70 Minutes Guided Coding</span>
       </div>
       <div class="slide-body">
-        <h2>Lab 1.2: Student Weekly Budget Tracker (NGN)</h2>
+        <h2>Lab 1.2: Weekly Expense &amp; Budget Tracker</h2>
         <div class="grid-2">
           <div class="card">
             <h3>What You Will Build in <code class="inline">starter/budget_tracker.py</code></h3>
@@ -641,19 +641,19 @@
               <li><code class="inline">total_spent(expenses)</code> and <code class="inline">totals_by_category(expenses)</code>.</li>
               <li><code class="inline">budget_status(spent, weekly_limit)</code> classifying <code class="inline">on_track</code>, <code class="inline">warning</code>, or <code class="inline">over_budget</code>.</li>
               <li><code class="inline">largest_expense(expenses)</code> handling empty lists safely.</li>
-              <li><code class="inline">format_summary(expenses, weekly_limit)</code> formatted cleanly in NGN.</li>
+              <li><code class="inline">format_summary(expenses, weekly_limit, currency)</code> supporting any currency code.</li>
             </ul>
           </div>
           <div class="card card-gold">
             <h3>Expected CLI Output</h3>
             <pre class="code" style="font-size:12.5px;">Weekly Budget Summary
-Total Spent: NGN 6,700.00 / NGN 10,000.00
-Remaining: NGN 3,300.00
+Total Spent: USD 67.00 / USD 100.00
+Remaining: USD 33.00
 Status: on_track
 By Category:
-  - data: NGN 2,000.00
-  - food: NGN 3,500.00
-  - transport: NGN 1,200.00</pre>
+  - data: USD 20.00
+  - food: USD 35.00
+  - transport: USD 12.00</pre>
             <div class="cmd-box">WORKSHOP_MODE=starter pytest \<br/>  day1-python-fundamentals/02-control-flow-and-functions</div>
           </div>
         </div>
@@ -718,7 +718,7 @@ items = record.get(<span class="str">"scores"</span>, [])
         <span class="meta-right">70 Minutes Guided Debugging</span>
       </div>
       <div class="slide-body">
-        <h2>Lab 1.3: Hunt Down 5 Bugs in <code class="inline">buggy_grades.py</code></h2>
+        <h2>Lab 1.3: Debugging Five Defects in <code class="inline">buggy_grades.py</code></h2>
         <div class="grid-2">
           <div class="card">
             <h3>Your Debugging Workflow</h3>
@@ -789,12 +789,12 @@ items = record.get(<span class="str">"scores"</span>, [])
         <span class="meta-right">65 Minutes Guided Coding</span>
       </div>
       <div class="slide-body">
-        <h2>Lab 1.4: Jos Weather Briefing CLI</h2>
+        <h2>Lab 1.4: Weather Briefing CLI (JSON &amp; HTTP APIs)</h2>
         <div class="grid-2">
           <div class="card">
             <h3>Tasks in <code class="inline">starter/weather_cli.py</code></h3>
             <ul class="clean">
-              <li><code class="inline">load_local_weather()</code>: Read <code class="inline">sample_data/weather_jos.json</code>.</li>
+              <li><code class="inline">load_local_weather()</code>: Read <code class="inline">sample_data/weather_sample.json</code>.</li>
               <li><code class="inline">fetch_json(url, timeout)</code>: Call Open-Meteo style JSON endpoint.</li>
               <li><code class="inline">get_weather_data(url, fallback)</code>: Live fetch with automatic offline fallback.</li>
               <li><code class="inline">extract_forecast_days(payload)</code>: Combine parallel JSON arrays with <code class="inline">zip()</code>.</li>
@@ -827,7 +827,7 @@ Forecast:
       </div>
       <div class="slide-body">
         <h1>You Wrote Real, Tested Python Today.</h1>
-        <p class="lead">You cleaned structured data, built modular functions, debugged real tracebacks, and parsed live and offline JSON APIs. Tomorrow on Day 2, we wire these exact Python skills into a working AI Agent and ship it to GitHub.</p>
+        <p class="lead">You cleaned structured data, built modular functions, debugged real tracebacks, and parsed live and offline JSON APIs. Tomorrow on Day 2, we wire these exact Python skills into a working AI Agent and publish it to GitHub.</p>
         <div class="hero-pills">
           <span class="hero-pill">Day 2.1: LLM APIs &amp; Structured Prompts</span>
           <span class="hero-pill">Day 2.2: Safe Python Tools</span>

@@ -21,7 +21,7 @@ def _load_module():
 weather_cli = _load_module()
 
 
-def test_load_local_weather_reads_jos_sample():
+def test_load_local_weather_reads_sample_payload():
     payload = weather_cli.load_local_weather()
     assert payload["city"] == "Jos, Nigeria"
     assert payload["current"]["temperature_2m"] == 24.5
@@ -34,11 +34,11 @@ def test_get_weather_data_falls_back_when_offline_or_unreachable(monkeypatch):
     monkeypatch.setattr(weather_cli, "fetch_json", fake_fetch)
     payload, source = weather_cli.get_weather_data("https://example.invalid/weather")
     assert source == "offline_fallback"
-    assert payload["city"] == "Jos, Nigeria"
+    assert "current" in payload
 
 
 def test_get_weather_data_returns_live_when_fetch_succeeds(monkeypatch):
-    live_sample = {"city": "Jos, Nigeria", "current": {"temperature_2m": 22.0}, "daily": {}}
+    live_sample = {"city": "Sample City", "current": {"temperature_2m": 22.0}, "daily": {}}
     monkeypatch.setattr(weather_cli, "fetch_json", lambda _url, timeout=5.0: live_sample)
     payload, source = weather_cli.get_weather_data("https://api.open-meteo.com/v1/forecast")
     assert source == "live"

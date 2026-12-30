@@ -1,6 +1,6 @@
-"""Module 1.1 Starter: Jos Python Community Directory.
+"""Module 1.1 Starter: Python Community Member Directory.
 
-New to Python? Finish day1-python-fundamentals/00-python-first-steps/ first!
+New to Python? Complete day1-python-fundamentals/00-introduction-to-python/ first.
 
 Quick hints for this lab:
   - Clean spaces:   " ".join(raw_name.split()).title()

@@ -11,9 +11,9 @@ By the end of this module, you will be able to:
 2. Call HTTP JSON endpoints using Python's built-in `urllib.request` with timeouts and error handling.
 3. Build resilient software that gracefully falls back to local sample data when internet access is unavailable.
 
-## Scenario: Jos Weather Briefing CLI
+## Scenario: Weather Briefing CLI
 
-You are building a small Python weather briefing tool for workshop participants traveling to Jos, Plateau State. It reads JSON weather data in Open-Meteo format, extracts current conditions and multi-day forecasts, and automatically falls back to [`sample_data/weather_jos.json`](sample_data/weather_jos.json) if the network is unreachable.
+You are building a reusable Python weather briefing CLI that reads Open-Meteo style JSON payloads, extracts current conditions and multi-day forecasts, and automatically falls back to [`sample_data/weather_sample.json`](sample_data/weather_sample.json) when offline. Any community hosting this workshop can swap the latitude, longitude, or local sample file for its own city.
 
 ## Your Tasks
 
@@ -23,7 +23,7 @@ Open [`starter/weather_cli.py`](starter/weather_cli.py) and complete the five fu
 2. `fetch_json(url: str, timeout: float = 5.0) -> dict`: Fetch JSON from an HTTP URL using `urllib.request.urlopen` with the given timeout and decode it with `json.loads`.
 3. `get_weather_data(url: str | None = None, fallback_path: Path = SAMPLE_PATH) -> tuple[dict, str]`: Try `fetch_json(url)` when `url` is provided; if `url` is `None` or any network/JSON error occurs, load from `fallback_path`. Return `(payload, "live")` or `(payload, "offline_fallback")`.
 4. `extract_forecast_days(payload: dict) -> list[dict]`: Zip the `daily` arrays (`time`, `temperature_2m_max`, `temperature_2m_min`, `precipitation_probability_max`) into a list of clean dictionaries: `{"date": ..., "max_c": ..., "min_c": ..., "rain_chance": ...}`.
-5. `format_weather_brief(payload: dict, source: str = "live") -> str`: Return a readable multi-line briefing showing the city (default `"Jos, Nigeria"`), data source, current temperature, humidity, wind speed, and each forecast day.
+5. `format_weather_brief(payload: dict, source: str = "live") -> str`: Return a readable multi-line briefing showing the city (default `"Unknown City"`), data source, current temperature, humidity, wind speed, and each forecast day.
 
 ## Check Your Work
 
