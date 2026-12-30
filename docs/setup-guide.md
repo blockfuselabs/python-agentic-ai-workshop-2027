@@ -45,16 +45,25 @@ pip install -r requirements.txt
 
 ```powershell
 python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
+*(If you use Command Prompt instead of PowerShell, activate with `.venv\Scripts\activate.bat`. Once your virtual environment is active, `python` works on Windows, macOS, and Linux.)*
+
 ## 5. Verify Everything Works Offline
 
-Run the automated test suite:
+Run the automated reference test suite:
 
 ```bash
 pytest
 ```
 
-If all tests pass, your laptop is 100% ready for both Day 1 and Day 2. No internet access or paid AI API key is needed to complete any workshop lab.
+When working on your own `starter/` files during a lab, pass the cross-platform `--starter` flag:
+
+```bash
+pytest --starter day1-python-fundamentals/01-syntax-and-data-structures
+```
+
+If `pytest` passes all reference tests, your laptop is ready for both Day 1 and Day 2. No internet access or paid AI API key is needed to complete any workshop lab.

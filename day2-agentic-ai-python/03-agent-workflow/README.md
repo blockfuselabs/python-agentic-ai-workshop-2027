@@ -32,11 +32,11 @@ Open [`starter/agent.py`](starter/agent.py) and complete the items marked with `
 ## Check Your Work
 
 ```bash
-WORKSHOP_MODE=starter pytest day2-agentic-ai-python/03-agent-workflow
+pytest --starter day2-agentic-ai-python/03-agent-workflow
 ```
 
 Watch the multi-step agent run live offline:
 
 ```bash
-python3 day2-agentic-ai-python/03-agent-workflow/starter/agent.py
+python day2-agentic-ai-python/03-agent-workflow/starter/agent.py
 ```

@@ -85,3 +85,23 @@ def test_simple_agent_recovers_from_unknown_tool_and_reports_bad_json():
 
     bad_result = agent_mod.SimpleAgent(BadLLM(), registry).run("Trigger parse error")
     assert bad_result.status == "error"
+
+
+def test_simple_agent_enforces_max_steps_bounds_and_handles_non_json_tool_results():
+    registry = agent_mod.SimpleToolRegistry()
+    registry.register("tags", "Return a Python set", lambda: {"python", "pytest"})
+    llm = agent_mod.ScriptedMockLLM(
+        [
+            {"action": "tool", "tool": "tags", "args": {}},
+            {"action": "final", "answer": "Collected tags safely."},
+        ]
+    )
+    agent = agent_mod.SimpleAgent(llm, registry)
+    with pytest.raises(ValueError):
+        agent.run("Invalid low bound", max_steps=0)
+    with pytest.raises(ValueError):
+        agent.run("Invalid high bound", max_steps=100)
+
+    result = agent.run("Fetch tags")
+    assert result.status == "completed"
+    assert result.steps[0].observation["ok"] is True

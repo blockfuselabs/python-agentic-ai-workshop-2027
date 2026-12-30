@@ -6,9 +6,11 @@ Complete each TODO below, then run:
 
 from __future__ import annotations
 
+from http.client import HTTPException
 import json
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 SAMPLE_PATH = Path(__file__).resolve().parents[1] / "sample_data" / "weather_sample.json"
@@ -28,8 +30,9 @@ def load_local_weather(path: Path = SAMPLE_PATH) -> dict:
 
 
 def fetch_json(url: str, timeout: float = 5.0) -> dict:
-    """Fetch a JSON object from an HTTP endpoint."""
-    # TODO: Create a Request with a User-Agent header, open with timeout, and parse JSON.
+    """Fetch a JSON object from an HTTP or HTTPS endpoint."""
+    # TODO: Validate urlparse(url).scheme is "http" or "https" (raise ValueError otherwise),
+    # create a Request with a User-Agent header, open with timeout, and parse JSON dict.
     raise NotImplementedError("Complete fetch_json")
 
 

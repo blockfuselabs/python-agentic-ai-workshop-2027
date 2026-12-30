@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import os
 from pathlib import Path
 import pytest
@@ -58,9 +59,40 @@ def test_mock_llm_client_returns_deterministic_structured_json():
     assert general_data["topic"] == "general"
 
 
-def test_select_client_switches_cleanly_between_mock_and_live():
+def test_select_client_switches_cleanly_between_mock_live_and_local_ollama():
     assert isinstance(llm.select_client(None), llm.MockLLMClient)
     assert isinstance(llm.select_client("   "), llm.MockLLMClient)
+
     live = llm.select_client("test-placeholder-token", base_url="http://localhost:11434/v1/chat/completions")
     assert isinstance(live, llm.OpenAICompatibleClient)
     assert live.base_url == "http://localhost:11434/v1/chat/completions"
+
+    ollama_keyless = llm.select_client(None, base_url="http://localhost:11434/v1/chat/completions", model="llama3.2")
+    assert isinstance(ollama_keyless, llm.OpenAICompatibleClient)
+    assert ollama_keyless.api_key == ""
+
+
+def test_openai_compatible_client_validates_url_and_parses_response(monkeypatch):
+    with pytest.raises(ValueError):
+        llm.OpenAICompatibleClient(api_key="tok", base_url="file:///etc/passwd")
+    with pytest.raises(ValueError):
+        llm.OpenAICompatibleClient(api_key="tok", base_url="http://remote-host.example/v1/chat/completions")
+
+    class FakeResponse(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            self.close()
+
+    monkeypatch.setattr(
+        llm,
+        "urlopen",
+        lambda req, timeout=20.0: FakeResponse(b'{"choices":[{"message":{"content":"{\\"ok\\":true}"}}]}'),
+    )
+    client = llm.OpenAICompatibleClient(api_key="tok", base_url="https://api.example.org/v1/chat/completions")
+    assert llm.parse_json_response(client.complete([{"role": "user", "content": "hi"}])) == {"ok": True}
+
+    monkeypatch.setattr(llm, "urlopen", lambda req, timeout=20.0: FakeResponse(b'{"unexpected": 1}'))
+    with pytest.raises(ValueError):
+        client.complete([{"role": "user", "content": "hi"}])

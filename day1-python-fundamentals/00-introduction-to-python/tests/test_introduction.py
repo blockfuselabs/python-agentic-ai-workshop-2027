@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 from pathlib import Path
 
-SOLUTION_DIR = Path(__file__).resolve().parents[1] / "solution"
+
+def _target_dir() -> Path:
+    mode = os.environ.get("WORKSHOP_MODE", "solution").strip().lower()
+    folder = "starter" if mode == "starter" else "solution"
+    return Path(__file__).resolve().parents[1] / folder
 
 
 def _load(filename: str):
-    spec = importlib.util.spec_from_file_location(filename.replace(".py", ""), SOLUTION_DIR / filename)
+    spec = importlib.util.spec_from_file_location(filename.replace(".py", ""), _target_dir() / filename)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

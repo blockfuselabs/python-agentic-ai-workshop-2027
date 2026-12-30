@@ -9,7 +9,24 @@ from __future__ import annotations
 import json
 import os
 from typing import Protocol
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+
+
+def _is_local_http(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme == "http" and parsed.hostname in {"localhost", "127.0.0.1"}
+
+
+def _validate_endpoint_url(url: str) -> str:
+    """Allow https:// endpoints, or http:// strictly for localhost/127.0.0.1 (Ollama)."""
+    cleaned = url.strip()
+    parsed = urlparse(cleaned)
+    if parsed.scheme == "https" and parsed.netloc:
+        return cleaned
+    if _is_local_http(cleaned):
+        return cleaned
+    raise ValueError("base_url must use https:// (or http://localhost for local Ollama)")
 
 
 class LLMClient(Protocol):
@@ -53,30 +70,31 @@ class OpenAICompatibleClient:
 
     def __init__(
         self,
-        api_key: str,
+        api_key: str = "",
         base_url: str = "https://api.openai.com/v1/chat/completions",
         model: str = "gpt-4o-mini",
         timeout: float = 20.0,
     ) -> None:
-        self.api_key = api_key
-        self.base_url = base_url
+        self.base_url = _validate_endpoint_url(base_url)
+        self.api_key = api_key.strip()
+        if not self.api_key and not _is_local_http(self.base_url):
+            raise ValueError("api_key is required for remote HTTPS endpoints")
         self.model = model
         self.timeout = timeout
 
     def complete(self, messages: list[dict[str, str]]) -> str:
         payload = json.dumps({"model": self.model, "messages": messages, "temperature": 0.2}).encode("utf-8")
-        request = Request(
-            self.base_url,
-            data=payload,
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {self.api_key}",
-            },
-            method="POST",
-        )
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        request = Request(self.base_url, data=payload, headers=headers, method="POST")
         with urlopen(request, timeout=self.timeout) as response:
             data = json.loads(response.read().decode("utf-8"))
-        return str(data["choices"][0]["message"]["content"])
+        try:
+            content = data["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise ValueError("Unexpected LLM API response structure") from exc
+        return str(content)
 
 
 def select_client(
@@ -84,13 +102,17 @@ def select_client(
     base_url: str | None = None,
     model: str = "gpt-4o-mini",
 ) -> LLMClient:
-    """Return a live client if an API key is supplied, otherwise the offline mock."""
-    # TODO: Return OpenAICompatibleClient when api_key is non-empty; else MockLLMClient().
+    """Return a live client when api_key is set or base_url targets local Ollama; else mock."""
+    # TODO: Return OpenAICompatibleClient when api_key is non-empty or base_url is local Ollama.
     raise NotImplementedError("Complete select_client")
 
 
 if __name__ == "__main__":
-    client = select_client(os.environ.get("LLM_API_KEY"))
+    client = select_client(
+        api_key=os.environ.get("LLM_API_KEY"),
+        base_url=os.environ.get("LLM_BASE_URL"),
+        model=os.environ.get("LLM_MODEL", "gpt-4o-mini"),
+    )
     msgs = build_messages(
         "You are a concise Python workshop tutor. Reply in JSON.",
         "Give me one practical Python tip for beginners.",

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from http.client import HTTPException
 import json
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 SAMPLE_PATH = Path(__file__).resolve().parents[1] / "sample_data" / "weather_sample.json"
@@ -23,7 +25,10 @@ def load_local_weather(path: Path = SAMPLE_PATH) -> dict:
 
 
 def fetch_json(url: str, timeout: float = 5.0) -> dict:
-    """Fetch a JSON object from an HTTP endpoint."""
+    """Fetch a JSON object from an HTTP or HTTPS endpoint."""
+    parsed_url = urlparse(url)
+    if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+        raise ValueError("URL must use http:// or https://")
     request = Request(url, headers={"User-Agent": "BlockfuseLabs-PythonWorkshop/2027"})
     with urlopen(request, timeout=timeout) as response:
         raw = response.read().decode("utf-8")
@@ -41,7 +46,7 @@ def get_weather_data(
     if url:
         try:
             return fetch_json(url), "live"
-        except (URLError, TimeoutError, ValueError, OSError):
+        except (URLError, HTTPException, TimeoutError, ValueError, OSError):
             pass
     return load_local_weather(fallback_path), "offline_fallback"
 
@@ -56,6 +61,8 @@ def extract_forecast_days(payload: dict) -> list[dict]:
 
     days: list[dict] = []
     for day, max_c, min_c, rain_chance in zip(dates, highs, lows, rain):
+        if None in (day, max_c, min_c, rain_chance):
+            continue
         days.append(
             {
                 "date": str(day),

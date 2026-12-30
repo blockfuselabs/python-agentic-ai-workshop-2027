@@ -34,13 +34,13 @@ Open [`starter/directory.py`](starter/directory.py) and complete the six functio
 Run the automated test suite against your starter code:
 
 ```bash
-WORKSHOP_MODE=starter pytest day1-python-fundamentals/01-syntax-and-data-structures
+pytest --starter day1-python-fundamentals/01-syntax-and-data-structures
 ```
 
 Try running your file directly to see the interactive sample output:
 
 ```bash
-python3 day1-python-fundamentals/01-syntax-and-data-structures/starter/directory.py
+python day1-python-fundamentals/01-syntax-and-data-structures/starter/directory.py
 ```
 
 Stuck on a step? Ask a mentor or compare your work with [`solution/directory.py`](solution/directory.py).

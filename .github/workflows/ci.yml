@@ -5,12 +5,15 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   pytest:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +25,15 @@ jobs:
 
       - name: Install test dependencies
         run: pip install -r requirements.txt
+
+      - name: Verify all starter and solution files compile cleanly
+        run: python -m compileall -q day1-python-fundamentals day2-agentic-ai-python
+
+      - name: Verify Module 0 starter scripts run without tracebacks
+        run: |
+          for f in day1-python-fundamentals/00-introduction-to-python/starter/*.py; do
+            python "$f"
+          done
 
       - name: Run all reference solution tests
         run: pytest

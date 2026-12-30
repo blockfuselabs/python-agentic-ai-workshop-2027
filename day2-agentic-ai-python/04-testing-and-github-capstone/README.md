@@ -34,13 +34,13 @@ Open [`starter/study_assistant.py`](starter/study_assistant.py) and complete the
 ## Check Your Work
 
 ```bash
-WORKSHOP_MODE=starter pytest day2-agentic-ai-python/04-testing-and-github-capstone
+pytest --starter day2-agentic-ai-python/04-testing-and-github-capstone
 ```
 
 Run the interactive demo:
 
 ```bash
-python3 day2-agentic-ai-python/04-testing-and-github-capstone/starter/study_assistant.py
+python day2-agentic-ai-python/04-testing-and-github-capstone/starter/study_assistant.py
 ```
 
 ## Ship to GitHub

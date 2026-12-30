@@ -33,13 +33,13 @@ Open [`starter/budget_tracker.py`](starter/budget_tracker.py) and implement the 
 ## Check Your Work
 
 ```bash
-WORKSHOP_MODE=starter pytest day1-python-fundamentals/02-control-flow-and-functions
+pytest --starter day1-python-fundamentals/02-control-flow-and-functions
 ```
 
 Run the interactive demo:
 
 ```bash
-python3 day1-python-fundamentals/02-control-flow-and-functions/starter/budget_tracker.py
+python day1-python-fundamentals/02-control-flow-and-functions/starter/budget_tracker.py
 ```
 
 ## Stretch Goal

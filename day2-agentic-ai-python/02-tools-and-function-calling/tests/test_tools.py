@@ -33,6 +33,8 @@ def test_safe_calculate_evaluates_valid_math_and_blocks_code_injection():
         tools.safe_calculate("__import__('os').system('echo unsafe')")
     with pytest.raises(ValueError):
         tools.safe_calculate("len([1, 2, 3])")
+    with pytest.raises(ValueError):
+        tools.safe_calculate("9" * 400)
 
 
 def test_note_store_saves_and_searches_case_insensitively():

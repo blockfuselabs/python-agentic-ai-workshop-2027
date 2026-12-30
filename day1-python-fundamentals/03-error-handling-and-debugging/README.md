@@ -20,7 +20,7 @@ Another developer wrote [`starter/buggy_grades.py`](starter/buggy_grades.py) to 
 Run `pytest` against the starter code first so you can read the real tracebacks and failing assertions:
 
 ```bash
-WORKSHOP_MODE=starter pytest day1-python-fundamentals/03-error-handling-and-debugging
+pytest --starter day1-python-fundamentals/03-error-handling-and-debugging
 ```
 
 Then open [`starter/buggy_grades.py`](starter/buggy_grades.py) and fix all five bugs:
@@ -36,7 +36,7 @@ Then open [`starter/buggy_grades.py`](starter/buggy_grades.py) and fix all five 
 Re-run until every test passes:
 
 ```bash
-WORKSHOP_MODE=starter pytest day1-python-fundamentals/03-error-handling-and-debugging
+pytest --starter day1-python-fundamentals/03-error-handling-and-debugging
 ```
 
 Compare your debugging approach with [`solution/buggy_grades.py`](solution/buggy_grades.py).

@@ -14,7 +14,7 @@ The workshop is a free, two-day, in-person program for 40 aspiring developers, u
 - **Location:** Blockfuse Labs Training Facility, Jos, Plateau State, Nigeria
 - **Instructional Time:** 12 hours total (6 hours per day, excluding breaks)
 - **Hands-On Coding Time:** 9 hours total (4.5 hours of guided coding and mentor-supported project work per day)
-- **Cost & API Requirements:** Completely free. Every exercise runs offline using Python 3.10+ standard library, `pytest`, and a deterministic local Mock LLM provider so no participant needs a credit card or paid API key. Optional adapters for OpenAI-compatible endpoints, Anthropic, and local Ollama models are also included.
+- **Cost & API Requirements:** Completely free. Every exercise runs offline using Python 3.10+ standard library, `pytest`, and a deterministic local Mock LLM provider so no participant needs a credit card or paid API key. Optional HTTP adapters for OpenAI-compatible endpoints and local keyless Ollama models are also included.
 
 ## Presentation Slides & Printable Workbook
 
@@ -64,24 +64,19 @@ Every lab folder has the same clear layout:
 - `solution/`: Clean, idiomatic reference implementation for instructors and self-checking.
 - `tests/`: Automated `pytest` suite that verifies your code.
 
-Run all reference solutions (default mode, verified in CI on Python 3.10, 3.11, and 3.12):
+Run all reference solutions (default mode, verified in CI on Python 3.10 to 3.13):
 
 ```bash
 pytest
 ```
 
-Test your own starter code as you work through a lab:
+Test your own starter code as you work through a lab (works identically on Windows PowerShell, macOS, and Linux):
 
 ```bash
-WORKSHOP_MODE=starter pytest day1-python-fundamentals/01-syntax-and-data-structures
+pytest --starter day1-python-fundamentals/01-syntax-and-data-structures
 ```
 
-On Windows PowerShell:
-
-```powershell
-$env:WORKSHOP_MODE="starter"
-pytest day1-python-fundamentals/01-syntax-and-data-structures
-```
+On macOS and Linux, `WORKSHOP_MODE=starter pytest <module-folder>` is also supported.
 
 ## Workshop Guides
 
@@ -96,4 +91,5 @@ All materials are published openly so educators, student clubs, and Python user 
 
 ## License
 
-All source code and tests are released under the [MIT License](LICENSE). Written curriculum notes, slides, and workbook text are openly reusable for educational and community programs with attribution to Blockfuse Labs.
+- **Source code and tests:** Released under the [MIT License](LICENSE).
+- **Curriculum text, slides, and workbook materials:** Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) with attribution to Blockfuse Labs.

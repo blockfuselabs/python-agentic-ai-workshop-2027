@@ -28,13 +28,13 @@ Open [`starter/weather_cli.py`](starter/weather_cli.py) and complete the five fu
 ## Check Your Work
 
 ```bash
-WORKSHOP_MODE=starter pytest day1-python-fundamentals/04-working-with-apis
+pytest --starter day1-python-fundamentals/04-working-with-apis
 ```
 
 Run the CLI locally (offline mode by default):
 
 ```bash
-python3 day1-python-fundamentals/04-working-with-apis/starter/weather_cli.py
+python day1-python-fundamentals/04-working-with-apis/starter/weather_cli.py
 ```
 
 ## Stretch Goal

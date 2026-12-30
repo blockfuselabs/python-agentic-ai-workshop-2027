@@ -24,9 +24,10 @@ Harassment and exclusionary conduct are not tolerated in any form, including:
 
 If you experience or witness behavior that violates this Code of Conduct, please report it immediately through any of these channels:
 
-1. **In person:** Speak to any workshop organizer or designated Code of Conduct lead wearing an Organizer badge.
-2. **Email:** Send a confidential message to `conduct@blockfuselabs.com`.
+1. **In person:** Speak to the designated Code of Conduct Lead or any workshop organizer wearing an Organizer badge.
+2. **Email:** Send a confidential message to `conduct@blockfuselabs.com` (monitored by the Blockfuse Labs workshop Code of Conduct team).
 3. **Private conversation:** Organizers can step into a quiet room with you at any time during the workshop to listen and act promptly.
+4. **Independent escalation (if a concern involves an organizer):** If you are uncomfortable reporting to local workshop organizers or if the concern involves an organizer, you may escalate directly to the Python Software Foundation Code of Conduct Working Group at `conduct-wg@python.org`.
 
 All reports are handled confidentially and seriously.
 

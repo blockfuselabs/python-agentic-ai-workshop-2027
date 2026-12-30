@@ -31,5 +31,5 @@ Open [`starter/tools.py`](starter/tools.py) and complete the items marked with `
 ## Check Your Work
 
 ```bash
-WORKSHOP_MODE=starter pytest day2-agentic-ai-python/02-tools-and-function-calling
+pytest --starter day2-agentic-ai-python/02-tools-and-function-calling
 ```

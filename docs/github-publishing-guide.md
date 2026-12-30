@@ -11,17 +11,30 @@ mkdir my-python-study-agent
 cd my-python-study-agent
 ```
 
-Make sure your folder includes:
+`test_study_assistant.py` automatically detects when `study_assistant.py` sits right beside it in a standalone repository, so `pytest` works immediately with zero edits.
 
-1. `study_assistant.py` (your working Python agent and tools)
-2. `test_study_assistant.py` (your passing `pytest` suite)
-3. `requirements.txt` (containing `pytest>=8.0.0`)
-4. `.gitignore` (ignoring `.venv/`, `__pycache__/`, `.pytest_cache/`, `.env`, and local JSON data files)
-5. `README.md` (describing what your agent does, how to install it, how to run it, and how to run `pytest`)
+Make sure your folder includes these five files:
+
+1. `study_assistant.py` (your completed Python study assistant agent and tools)
+2. `test_study_assistant.py` (copied from `day2-agentic-ai-python/04-testing-and-github-capstone/tests/test_study_assistant.py`)
+3. `requirements.txt` containing:
+   ```text
+   pytest>=8.0.0,<9.0.0
+   ```
+4. `.gitignore` containing:
+   ```gitignore
+   .venv/
+   __pycache__/
+   *.pyc
+   .pytest_cache/
+   .env
+   study_tasks.json
+   ```
+5. `README.md` describing what your agent does, how to install it, how to run it, and how to run `pytest`.
 
 ## 2. Check That Never-Commit Rules Are Clean
 
-Before initializing Git, double-check that you have **not** put any API keys, passwords, or `.env` files into your folder. Always use environment variables such as `OPENAI_API_KEY` instead of hardcoding keys in Python files.
+Before initializing Git, double-check that you have **not** put any API keys, passwords, or `.env` files into your folder. Always use environment variables such as `LLM_API_KEY` instead of hardcoding keys in Python files.
 
 ## 3. Run Your Tests One Last Time
 

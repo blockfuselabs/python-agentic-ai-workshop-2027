@@ -30,16 +30,22 @@ def _eval_node(node: ast.AST) -> float:
     raise ValueError("Unsupported syntax in arithmetic expression")
 
 
+MAX_EXPRESSION_LENGTH = 200
+
+
 def safe_calculate(expression: str) -> float:
     """Safely evaluate basic arithmetic (+, -, *, /) using Python's ast module."""
     cleaned = expression.strip()
     if not cleaned:
         raise ValueError("Expression cannot be empty")
+    if len(cleaned) > MAX_EXPRESSION_LENGTH:
+        raise ValueError(f"Expression exceeds maximum length of {MAX_EXPRESSION_LENGTH} characters")
     try:
         tree = ast.parse(cleaned, mode="eval")
-    except SyntaxError as exc:
-        raise ValueError(f"Invalid arithmetic expression: {exc.msg}") from exc
-    return round(_eval_node(tree), 6)
+        value = _eval_node(tree)
+    except (SyntaxError, OverflowError, RecursionError, MemoryError) as exc:
+        raise ValueError("Invalid or unsupported arithmetic expression") from exc
+    return round(value, 6)
 
 
 class NoteStore:
