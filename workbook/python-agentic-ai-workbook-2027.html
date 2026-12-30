@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Participant Exercise Workbook | Python and Agentic AI Workshop 2027</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #cbd5e1;
+      --soft: #f8fafc;
+      --py-blue: #2b5b84;
+      --py-blue-dark: #1d3f5e;
+      --py-blue-soft: #eef5fb;
+      --py-gold: #c98b18;
+      --py-gold-soft: #fef8e7;
+      --emerald: #0f766e;
+      --emerald-soft: #e8f7f5;
+      --font-sans: 'Noto Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Noto Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: A4 portrait;
+      margin: 13mm 15mm 15mm 15mm;
+      @bottom-left {
+        content: "Python and Agentic AI Workshop 2027 | Blockfuse Labs, Jos";
+        font-family: 'Noto Sans', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Noto Sans', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: #ffffff;
+      font-size: 9.6pt;
+      line-height: 1.46;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .cover {
+      border: 1.5px solid var(--py-blue);
+      border-top: 7px solid var(--py-blue);
+      border-radius: 10px;
+      padding: 18px 22px;
+      background: linear-gradient(180deg, #f8fbfe 0%, #ffffff 100%);
+      margin-bottom: 12px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--py-blue-dark);
+      background: var(--py-blue-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .cover h1 {
+      font-size: 21pt;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .cover p.subtitle {
+      font-size: 9.8pt;
+      color: var(--muted);
+      margin-bottom: 12px;
+      max-width: 96%;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      margin-bottom: 2px;
+    }
+
+    .meta-item span {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    h2.section-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--py-blue-dark);
+      border-bottom: 2px solid var(--py-blue);
+      padding-bottom: 4px;
+      margin: 12px 0 10px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    p { margin-bottom: 7px; color: var(--muted); }
+    p strong { color: var(--ink); }
+
+    .page-break { page-break-before: always; break-before: page; }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 15px;
+      background: #ffffff;
+      margin-bottom: 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-soft { background: var(--soft); }
+    .card-day1 { border-left: 4px solid var(--py-blue); }
+    .card-day2 { border-left: 4px solid var(--emerald); }
+    .card-gold { border-left: 4px solid var(--py-gold); background: var(--py-gold-soft); }
+
+    .lab-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .lab-tag {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--py-blue-soft);
+      color: var(--py-blue-dark);
+      white-space: nowrap;
+    }
+
+    .card-day2 .lab-tag {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 8.3pt;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 4px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--py-blue-soft);
+      color: var(--py-blue-dark);
+      font-weight: 700;
+    }
+
+    ul.checklist {
+      list-style: none;
+      margin: 5px 0 8px;
+    }
+
+    ul.checklist li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 9pt;
+    }
+
+    ul.checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 10px;
+      height: 10px;
+      border: 1.4px solid var(--py-blue);
+      border-radius: 2px;
+      background: #fff;
+    }
+
+    ul.checklist li strong { color: var(--ink); }
+
+    pre.cmd {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      line-height: 1.42;
+      padding: 8px 11px;
+      border-radius: 6px;
+      margin: 5px 0 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .grid-2 pre.cmd {
+      font-size: 7.3pt;
+      white-space: pre;
+      overflow: hidden;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 8.6pt;
+      background: #eef2f7;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .note-box {
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      min-height: 54px;
+      font-size: 8.5pt;
+      color: var(--subtle);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER, SETUP, SCHEDULE -->
+  <div class="cover">
+    <span class="kicker">Blockfuse Labs · Open-Source Participant Workbook</span>
+    <h1>Python and Agentic AI Workshop 2027</h1>
+    <p class="subtitle">Hands-on coding exercises, testing instructions, reference cheat sheets, and capstone publishing guide for our free two-day in-person Python workshop in Jos, North-Central Nigeria.</p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <strong>Dates</strong>
+        <span>June 11-12, 2027</span>
+      </div>
+      <div class="meta-item">
+        <strong>Location</strong>
+        <span>Jos, Nigeria</span>
+      </div>
+      <div class="meta-item">
+        <strong>Instruction Time</strong>
+        <span>12 Hours (9h Coding)</span>
+      </div>
+      <div class="meta-item">
+        <strong>Repository</strong>
+        <span>blockfuselabs / python-agentic-ai-workshop-2027</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-soft">
+    <h3>Quick Environment Setup Checklist (Complete Before Module 1.1)</h3>
+    <ul class="checklist">
+      <li>Verify Python 3.10+ is installed: run <code>python3 --version</code> (or <code>python --version</code> on Windows).</li>
+      <li>Clone the workshop repository and activate your virtual environment (<code>.venv</code>).</li>
+      <li>Install pytest with <code>pip install -r requirements.txt</code> and verify all 35 reference tests pass with <code>pytest</code>.</li>
+      <li><strong>No paid API key needed:</strong> Every lab runs 100% offline using Python's standard library and our built-in Mock LLM client.</li>
+    </ul>
+    <pre class="cmd">git clone https://github.com/blockfuselabs/python-agentic-ai-workshop-2027.git
+cd python-agentic-ai-workshop-2027
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt &amp;&amp; pytest</pre>
+  </div>
+
+  <h2 class="section-title">Two-Day Workshop Schedule (12 Hours Structured Instruction)</h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>Day 1: Python Fundamentals (Fri, June 11 · 6 hrs)</h3>
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Session</th><th>Coding</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>08:30</td><td>Check-in, setup help &amp; welcome</td><td>-</td></tr>
+          <tr><td>09:00</td><td><strong>1.1</strong> Syntax &amp; Data Structures</td><td>65m</td></tr>
+          <tr><td>10:30</td><td>Tea break (15m)</td><td>-</td></tr>
+          <tr><td>10:45</td><td><strong>1.2</strong> Control Flow &amp; Functions</td><td>70m</td></tr>
+          <tr><td>12:15</td><td>Lunch &amp; networking (60m)</td><td>-</td></tr>
+          <tr><td>13:15</td><td><strong>1.3</strong> Errors &amp; Debugging</td><td>70m</td></tr>
+          <tr><td>14:45</td><td>Stretch break (15m)</td><td>-</td></tr>
+          <tr><td>15:00</td><td><strong>1.4</strong> JSON &amp; HTTP APIs</td><td>65m</td></tr>
+          <tr><td>16:30</td><td>Day 1 recap &amp; Q&amp;A</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Day 2: Agentic AI in Python (Sat, June 12 · 6 hrs)</h3>
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Session</th><th>Coding</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>08:45</td><td>Check-in &amp; Day 1 recap</td><td>-</td></tr>
+          <tr><td>09:00</td><td><strong>2.1</strong> LLM APIs &amp; Prompts</td><td>65m</td></tr>
+          <tr><td>10:30</td><td>Tea break (15m)</td><td>-</td></tr>
+          <tr><td>10:45</td><td><strong>2.2</strong> Safe Tools &amp; Registry</td><td>70m</td></tr>
+          <tr><td>12:15</td><td>Lunch &amp; mentor tables (60m)</td><td>-</td></tr>
+          <tr><td>13:15</td><td><strong>2.3</strong> Agent Workflow Loop</td><td>70m</td></tr>
+          <tr><td>14:45</td><td>Break (15m)</td><td>-</td></tr>
+          <tr><td>15:00</td><td><strong>2.4</strong> Capstone &amp; GitHub Ship</td><td>65m</td></tr>
+          <tr><td>16:30</td><td>Lightning project demos</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAGE 2: DAY 1 LABS -->
+  <div class="page-break"></div>
+  <h2 class="section-title">Day 1 Hands-On Labs: Python Programming Fundamentals</h2>
+
+  <div class="card card-day1">
+    <div class="lab-header">
+      <h3>Lab 1.1: Jos Python Community Directory</h3>
+      <span class="lab-tag">90 min · 65m Hands-On</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day1-python-fundamentals/01-syntax-and-data-structures/starter/directory.py</code></p>
+    <p>Clean messy text inputs, build structured member dictionaries, deduplicate skill tags with sets, and render formatted workshop badges.</p>
+    <ul class="checklist">
+      <li><code>normalize_name(raw_name)</code>: Collapse extra spaces and return Title Case.</li>
+      <li><code>create_member(name, email, track, skills)</code>: Normalize fields and store sorted unique lowercase skills.</li>
+      <li><code>add_skill(member, skill)</code>: Append a non-empty normalized skill without duplicates, keeping the list sorted.</li>
+      <li><code>find_members_by_skill(members, skill)</code>: Filter members case-insensitively.</li>
+      <li><code>unique_skills(members)</code> &amp; <code>format_member_badge(member)</code>: Collect unique tags and format a badge line.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day1-python-fundamentals/01-syntax-and-data-structures</pre>
+  </div>
+
+  <div class="card card-day1">
+    <div class="lab-header">
+      <h3>Lab 1.2: Student Weekly Budget Tracker (NGN)</h3>
+      <span class="lab-tag">90 min · 70m Hands-On</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day1-python-fundamentals/02-control-flow-and-functions/starter/budget_tracker.py</code></p>
+    <p>Write small pure functions with conditionals and loops to track student expenses in Nigerian Naira and classify budget health.</p>
+    <ul class="checklist">
+      <li><code>add_expense(expenses, category, amount, note)</code>: Reject blank category or <code>amount &lt;= 0</code> with <code>ValueError</code>.</li>
+      <li><code>total_spent(expenses)</code> &amp; <code>totals_by_category(expenses)</code>: Aggregate totals rounded to 2 decimal places.</li>
+      <li><code>budget_status(spent, weekly_limit)</code>: Return <code>"over_budget"</code>, <code>"warning"</code> (&gt;=80%), or <code>"on_track"</code>.</li>
+      <li><code>largest_expense(expenses)</code> &amp; <code>format_summary(expenses, weekly_limit)</code>: Handle empty lists and format report.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day1-python-fundamentals/02-control-flow-and-functions</pre>
+  </div>
+
+  <div class="card card-soft">
+    <h3>Day 1 Morning Check-In &amp; Stretch Goals</h3>
+    <p>Finished early? Add <code>count_by_track(members)</code> in Lab 1.1 or <code>filter_by_category(expenses, category)</code> in Lab 1.2, then write one new <code>pytest</code> test of your own.</p>
+    <div class="note-box">Morning notes &amp; questions for mentors:</div>
+  </div>
+
+  <div class="page-break"></div>
+  <h2 class="section-title">Day 1 Afternoon Labs: Debugging &amp; HTTP APIs</h2>
+
+  <div class="card card-day1">
+    <div class="lab-header">
+      <h3>Lab 1.3: Debugging Five Bugs in an Assessment Grader</h3>
+      <span class="lab-tag">90 min · 70m Hands-On</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day1-python-fundamentals/03-error-handling-and-debugging/starter/buggy_grades.py</code></p>
+    <p>Run pytest first to inspect real Python tracebacks, then squash all five bugs cleanly using specific exception handling.</p>
+    <ul class="checklist">
+      <li><strong>Bug 1 (<code>parse_score</code>):</strong> Catch <code>ValueError</code>/<code>TypeError</code> and return <code>None</code> outside 0 to 100.</li>
+      <li><strong>Bug 2 (<code>average_score</code>):</strong> Prevent <code>ZeroDivisionError</code> on an empty score list by returning <code>0.0</code>.</li>
+      <li><strong>Bug 3 (<code>letter_grade</code>):</strong> Fix off-by-one boundaries (<code>&gt;=</code> instead of <code>&gt;</code> for 90, 80, 70, 60).</li>
+      <li><strong>Bug 4 (<code>summarize_student</code>):</strong> Use <code>record.get("scores", [])</code> and filter out <code>None</code> scores.</li>
+      <li><strong>Bug 5 (<code>parse_grade_lines</code>):</strong> Skip blank lines and unnamed CSV rows safely.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day1-python-fundamentals/03-error-handling-and-debugging</pre>
+  </div>
+
+  <div class="card card-day1">
+    <div class="lab-header">
+      <h3>Lab 1.4: Jos Weather Briefing CLI (JSON &amp; HTTP APIs)</h3>
+      <span class="lab-tag">90 min · 65m Hands-On</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day1-python-fundamentals/04-working-with-apis/starter/weather_cli.py</code></p>
+    <p>Parse nested JSON payloads and fetch HTTP API data with timeouts and an automatic offline fallback to <code>sample_data/weather_jos.json</code>.</p>
+    <ul class="checklist">
+      <li><code>load_local_weather(path)</code> &amp; <code>fetch_json(url, timeout)</code>: Read JSON from disk or HTTP cleanly.</li>
+      <li><code>get_weather_data(url, fallback_path)</code>: Return <code>(payload, "live")</code> or <code>(payload, "offline_fallback")</code>.</li>
+      <li><code>extract_forecast_days(payload)</code> &amp; <code>format_weather_brief(payload, source)</code>: Structure and print forecast.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day1-python-fundamentals/04-working-with-apis</pre>
+  </div>
+
+  <div class="card card-soft">
+    <h3>Day 1 Afternoon Check-In &amp; Stretch Goal</h3>
+    <p>Add <code>recommend_outfit(current_temp_c, rain_chance)</code> in Lab 1.4 to suggest an umbrella when rain chance is 50% or higher and a light jacket when Jos temperatures drop below 20 C.</p>
+    <div class="note-box">Afternoon notes &amp; Day 1 takeaways:</div>
+  </div>
+
+  <!-- PAGE 4: DAY 2 MORNING LABS -->
+  <div class="page-break"></div>
+  <h2 class="section-title">Day 2 Morning Labs: LLM Clients &amp; Safe Python Tools</h2>
+
+  <div class="card card-day2">
+    <div class="lab-header">
+      <h3>Lab 2.1: LLM APIs &amp; Structured Prompts in Python</h3>
+      <span class="lab-tag">90 min · 65m Hands-On</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day2-agentic-ai-python/01-llm-apis-in-python/starter/llm_client.py</code></p>
+    <p>Build a vendor-neutral Python LLM interface that runs offline via <code>MockLLMClient</code> and swaps to live OpenAI-compatible or local Ollama models with one environment variable.</p>
+    <ul class="checklist">
+      <li><code>build_messages(system_prompt, user_prompt, history)</code>: Assemble clean chat message lists and reject blank prompts.</li>
+      <li><code>parse_json_response(raw_text)</code>: Strip optional <code>```json</code> fences and validate the response is a JSON dict.</li>
+      <li><code>MockLLMClient.complete(messages)</code>: Return deterministic JSON for offline testing.</li>
+      <li><code>select_client(api_key, base_url, model)</code>: Choose live HTTP client when a key is provided, else mock.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day2-agentic-ai-python/01-llm-apis-in-python</pre>
+  </div>
+
+  <div class="card card-day2">
+    <div class="lab-header">
+      <h3>Lab 2.2: Safe Python Tools &amp; Tool Registry</h3>
+      <span class="lab-tag">90 min · 70m Hands-On</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day2-agentic-ai-python/02-tools-and-function-calling/starter/tools.py</code></p>
+    <p>Give an AI agent narrow, validated Python tools while blocking dangerous code injection (zero <code>eval()</code>).</p>
+    <ul class="checklist">
+      <li><code>safe_calculate(expression)</code>: Use Python's <code>ast.parse</code> to evaluate numbers and <code>+ - * /</code> only; block function calls and division by zero.</li>
+      <li><code>NoteStore.save(title, content)</code> &amp; <code>search(query)</code>: Validate inputs and query study notes case-insensitively.</li>
+      <li><code>ToolRegistry</code>: Implement <code>register</code>, <code>describe_tools</code>, and safe <code>execute</code> returning <code>{"ok": True/False, ...}</code>.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day2-agentic-ai-python/02-tools-and-function-calling</pre>
+  </div>
+
+  <div class="card card-soft">
+    <h3>Day 2 Morning Check-In &amp; Stretch Goal</h3>
+    <p>Optional live model test: set <code>LLM_API_KEY</code> (or point <code>base_url</code> at a local Ollama server) in Lab 2.1 and compare live JSON output against <code>MockLLMClient</code>.</p>
+    <div class="note-box">Morning notes &amp; tool design ideas:</div>
+  </div>
+
+  <div class="page-break"></div>
+  <h2 class="section-title">Day 2 Afternoon Labs: Agent Loop &amp; GitHub Capstone</h2>
+
+  <div class="card card-day2">
+    <div class="lab-header">
+      <h3>Lab 2.3: Bounded Plan-Act-Observe Agent Loop</h3>
+      <span class="lab-tag">90 min · 70m Hands-On</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day2-agentic-ai-python/03-agent-workflow/starter/agent.py</code></p>
+    <p>Implement the core multi-step Python agent loop with structured step tracing and a strict <code>max_steps</code> safety guard.</p>
+    <ul class="checklist">
+      <li><code>parse_agent_decision(raw_text)</code>: Decode JSON directives cleanly and raise <code>ValueError</code> on bad syntax.</li>
+      <li><code>SimpleAgent.run(goal, max_steps=5)</code>: Execute tools, feed observations back to the model, and return <code>AgentResult</code> for <code>"completed"</code>, <code>"max_steps_reached"</code>, and <code>"error"</code> outcomes.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day2-agentic-ai-python/03-agent-workflow</pre>
+  </div>
+
+  <div class="card card-day2">
+    <div class="lab-header">
+      <h3>Lab 2.4 Capstone: Study Assistant Agent &amp; GitHub Release</h3>
+      <span class="lab-tag">90 min · 65m Build &amp; Ship</span>
+    </div>
+    <p><strong>File to edit:</strong> <code>day2-agentic-ai-python/04-testing-and-github-capstone/starter/study_assistant.py</code></p>
+    <p>Build a persistent JSON-backed Python study planner agent, pass all automated tests, and publish your own public repository on GitHub.</p>
+    <ul class="checklist">
+      <li><code>TaskStore</code>: Persist tasks to JSON via <code>list_tasks</code>, <code>add_task</code>, and <code>complete_task</code>.</li>
+      <li><code>build_study_plan(total_hours, days)</code>: Compute realistic daily study targets with input validation.</li>
+      <li><code>StudyAssistant.handle(prompt)</code>: Route <code>add</code>, <code>complete</code>, <code>list</code>, <code>plan</code>, and fallback help responses.</li>
+    </ul>
+    <pre class="cmd">WORKSHOP_MODE=starter pytest day2-agentic-ai-python/04-testing-and-github-capstone</pre>
+  </div>
+
+  <div class="card card-soft">
+    <h3>Capstone Extension Ideas After the Workshop</h3>
+    <p>Add a new tool to <code>StudyAssistant</code> (such as quiz flashcards, Pomodoro study timers, or exporting weekly study reports to Markdown) and push an update to your public GitHub repository.</p>
+    <div class="note-box">My GitHub capstone repo URL &amp; lightning demo notes:</div>
+  </div>
+
+  <!-- PAGE 6: CHEAT SHEET, GITHUB CHECKLIST & CODE OF CONDUCT -->
+  <div class="page-break"></div>
+  <h2 class="section-title">Quick Python &amp; Testing Reference Sheet</h2>
+
+  <div class="grid-2">
+    <div class="card card-soft">
+      <h3>Essential Python Snippets</h3>
+      <pre class="cmd"># Clean text &amp; deduplicate tags
+clean = " ".join(text.split()).title()
+tags = sorted({t.strip().lower()
+               for t in raw if t.strip()})
+
+# Safe dict lookup &amp; exceptions
+scores = record.get("scores", [])
+try:
+    val = float(raw)
+except (ValueError, TypeError):
+    val = None
+
+# Read &amp; write JSON with pathlib
+raw_txt = path.read_text(encoding="utf-8")
+data = json.loads(raw_txt)
+path.write_text(json.dumps(data, indent=2))</pre>
+    </div>
+    <div class="card card-soft">
+      <h3>Essential Git &amp; pytest Commands</h3>
+      <pre class="cmd"># Run tests on your starter code
+WORKSHOP_MODE=starter pytest &lt;folder&gt;
+
+# Stop at first failure (short trace)
+WORKSHOP_MODE=starter pytest -x \
+  --tb=short &lt;folder&gt;
+
+# Publish finished capstone to GitHub
+git init -b main
+git add .
+git status
+git commit -m "Initial Python agent"
+git remote add origin &lt;repo-url&gt;
+git push -u origin main</pre>
+    </div>
+  </div>
+
+  <div class="card card-gold">
+    <h3>Day 2 GitHub Capstone Ship Checklist</h3>
+    <ul class="checklist">
+      <li>All unit tests pass locally when running <code>pytest</code>.</li>
+      <li>Your repository has a clean <code>.gitignore</code> excluding <code>.venv/</code>, <code>__pycache__/</code>, and <code>.env</code>.</li>
+      <li><strong>Zero secrets committed:</strong> API keys live only in environment variables, never in Python code.</li>
+      <li>Your <code>README.md</code> clearly explains what the project does, how to install it, and how to run tests.</li>
+      <li>Repository is public on GitHub and ready for your 2-minute workshop lightning demo!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Code of Conduct &amp; Accessibility Summary</h3>
+    <p>Everyone at the <strong>Python and Agentic AI Workshop 2027</strong> (participants, mentors, instructors, and organizers) agrees to maintain a respectful, inclusive, and harassment-free learning environment modeled on the Python Software Foundation Community Code of Conduct.</p>
+    <p><strong>Need support or want to report a concern?</strong> Speak confidentially to any organizer wearing an Organizer badge, or email <strong>conduct@blockfuselabs.com</strong>. Live captioning and accessible digital copies of all materials are available throughout both days.</p>
+    <div class="note-box">Participant Notes &amp; Mentor Contacts:</div>
+  </div>
+
+</body>
+</html>
