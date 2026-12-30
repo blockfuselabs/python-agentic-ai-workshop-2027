@@ -20,8 +20,8 @@ The workshop is a free, two-day, in-person program for 40 aspiring developers, u
 
 | Resource | Format | Purpose |
 | --- | --- | --- |
-| Day 1 Presentation Deck | [PDF](slides/day1-python-fundamentals.pdf) · [Interactive HTML](slides/day1-python-fundamentals.html) | 12 widescreen slides covering Python syntax, data structures, functions, debugging, and APIs |
-| Day 2 Presentation Deck | [PDF](slides/day2-agentic-ai-python.pdf) · [Interactive HTML](slides/day2-agentic-ai-python.html) | 12 widescreen slides covering LLM clients, tool calling, agent loops, pytest, and GitHub publishing |
+| Day 1 Presentation Deck | [PDF](slides/day1-python-fundamentals.pdf) | 12 widescreen slides covering Python syntax, data structures, functions, debugging, and APIs |
+| Day 2 Presentation Deck | [PDF](slides/day2-agentic-ai-python.pdf) | 12 widescreen slides covering LLM clients, tool calling, agent loops, pytest, and GitHub publishing |
 | Participant Exercise Workbook | [Printable A4 PDF](workbook/python-agentic-ai-workbook-2027.pdf) · [HTML Source](workbook/python-agentic-ai-workbook-2027.html) | Print-ready lab guide with exercises, setup steps, cheat sheets, and two-day schedule |
 
 ## Curriculum Map
