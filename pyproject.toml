@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+testpaths = [
+    "day1-python-fundamentals",
+    "day2-agentic-ai-python",
+]
+python_files = ["test_*.py"]
+addopts = "-v"
