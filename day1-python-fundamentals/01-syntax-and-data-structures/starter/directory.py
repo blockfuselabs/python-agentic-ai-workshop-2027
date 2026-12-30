@@ -1,5 +1,13 @@
 """Module 1.1 Starter: Jos Python Community Directory.
 
+New to Python? Finish day1-python-fundamentals/00-python-first-steps/ first!
+
+Quick hints for this lab:
+  - Clean spaces:   " ".join(raw_name.split()).title()
+  - Clean email:    email.strip().lower()
+  - Unique sorted:  sorted(set(items))
+  - Join list:      ", ".join(member["skills"])
+
 Complete each TODO below, then run:
     WORKSHOP_MODE=starter pytest day1-python-fundamentals/01-syntax-and-data-structures
 """

@@ -30,7 +30,8 @@ The workshop is a free, two-day, in-person program for 40 aspiring developers, u
 
 | Module | Duration | Hands-On | Topic | Lab Directory |
 | --- | --- | --- | --- | --- |
-| 1.1 | 90 min | 65 min | Python syntax, strings, lists, dictionaries, and sets | [`day1-python-fundamentals/01-syntax-and-data-structures`](day1-python-fundamentals/01-syntax-and-data-structures) |
+| 0.0 | 30 min | 25 min | **Complete Beginner Warmup:** `print()`, variables, strings, `if`/`for`, first `def` | [`day1-python-fundamentals/00-python-first-steps`](day1-python-fundamentals/00-python-first-steps) |
+| 1.1 | 60 min | 40 min | Python syntax, strings, lists, dictionaries, and sets | [`day1-python-fundamentals/01-syntax-and-data-structures`](day1-python-fundamentals/01-syntax-and-data-structures) |
 | 1.2 | 90 min | 70 min | Conditionals, loops, modular functions, and CLI logic | [`day1-python-fundamentals/02-control-flow-and-functions`](day1-python-fundamentals/02-control-flow-and-functions) |
 | 1.3 | 90 min | 70 min | Reading tracebacks, exception handling, and debugging broken code | [`day1-python-fundamentals/03-error-handling-and-debugging`](day1-python-fundamentals/03-error-handling-and-debugging) |
 | 1.4 | 90 min | 65 min | JSON parsing and consuming HTTP APIs with offline fallback | [`day1-python-fundamentals/04-working-with-apis`](day1-python-fundamentals/04-working-with-apis) |

@@ -1,7 +1,9 @@
 # Module 1.1: Python Syntax & Data Structures
 
-- **Duration:** 90 minutes (25 min instructor walkthrough + 65 min hands-on coding)
-- **Prerequisite:** Python 3.10+ installed ([Setup Guide](../../docs/setup-guide.md))
+- **Duration:** 60 minutes (following the 30-minute [Module 0 First Steps Warmup](../00-python-first-steps) inside the first 90-minute morning block)
+- **Prerequisite:** Complete [Module 0: Your First 30 Minutes of Python](../00-python-first-steps) if you have never written Python before!
+
+> **New to Python?** Do not start here cold. Open [`00-python-first-steps/`](../00-python-first-steps) first to practice `print()`, variables, strings, `if/else`, `for` loops, and your very first function with zero extra setup. Already know basic Python? Jump right in below!
 
 ## Learning Objectives
 

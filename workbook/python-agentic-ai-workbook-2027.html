@@ -298,7 +298,7 @@
     <ul class="checklist">
       <li>Verify Python 3.10+ is installed: run <code>python3 --version</code> (or <code>python --version</code> on Windows).</li>
       <li>Clone the workshop repository and activate your virtual environment (<code>.venv</code>).</li>
-      <li>Install pytest with <code>pip install -r requirements.txt</code> and verify all 35 reference tests pass with <code>pytest</code>.</li>
+      <li>Install pytest with <code>pip install -r requirements.txt</code> and verify all 39 reference tests pass with <code>pytest</code>.</li>
       <li><strong>No paid API key needed:</strong> Every lab runs 100% offline using Python's standard library and our built-in Mock LLM client.</li>
     </ul>
     <pre class="cmd">git clone https://github.com/blockfuselabs/python-agentic-ai-workshop-2027.git
@@ -318,7 +318,7 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
         </thead>
         <tbody>
           <tr><td>08:30</td><td>Check-in, setup help &amp; welcome</td><td>-</td></tr>
-          <tr><td>09:00</td><td><strong>1.1</strong> Syntax &amp; Data Structures</td><td>65m</td></tr>
+          <tr><td>09:00</td><td><strong>0.0 + 1.1</strong> First Steps &amp; Data Structures</td><td>65m</td></tr>
           <tr><td>10:30</td><td>Tea break (15m)</td><td>-</td></tr>
           <tr><td>10:45</td><td><strong>1.2</strong> Control Flow &amp; Functions</td><td>70m</td></tr>
           <tr><td>12:15</td><td>Lunch &amp; networking (60m)</td><td>-</td></tr>
@@ -354,10 +354,22 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
   <div class="page-break"></div>
   <h2 class="section-title">Day 1 Hands-On Labs: Python Programming Fundamentals</h2>
 
+  <div class="card card-gold">
+    <div class="lab-header">
+      <h3>Module 0.0: Your First 30 Minutes of Python (Complete Beginner Warmup)</h3>
+      <span class="lab-tag">30 min · Zero Experience Needed</span>
+    </div>
+    <p><strong>Folder:</strong> <code>day1-python-fundamentals/00-python-first-steps/starter/</code> (run with plain <code>python3</code>, no pytest flags yet!)</p>
+    <ul class="checklist">
+      <li><code>01_hello_and_variables.py</code> &amp; <code>02_strings_and_numbers.py</code>: Print greetings, clean strings, and do math.</li>
+      <li><code>03_if_and_loops.py</code> &amp; <code>04_lists_dicts_functions.py</code>: Write your first <code>if/else</code>, <code>for</code> loop, dict, and <code>def</code> function.</li>
+    </ul>
+  </div>
+
   <div class="card card-day1">
     <div class="lab-header">
       <h3>Lab 1.1: Jos Python Community Directory</h3>
-      <span class="lab-tag">90 min · 65m Hands-On</span>
+      <span class="lab-tag">60 min · 40m Hands-On</span>
     </div>
     <p><strong>File to edit:</strong> <code>day1-python-fundamentals/01-syntax-and-data-structures/starter/directory.py</code></p>
     <p>Clean messy text inputs, build structured member dictionaries, deduplicate skill tags with sets, and render formatted workshop badges.</p>
@@ -385,12 +397,6 @@ pip install -r requirements.txt &amp;&amp; pytest</pre>
       <li><code>largest_expense(expenses)</code> &amp; <code>format_summary(expenses, weekly_limit)</code>: Handle empty lists and format report.</li>
     </ul>
     <pre class="cmd">WORKSHOP_MODE=starter pytest day1-python-fundamentals/02-control-flow-and-functions</pre>
-  </div>
-
-  <div class="card card-soft">
-    <h3>Day 1 Morning Check-In &amp; Stretch Goals</h3>
-    <p>Finished early? Add <code>count_by_track(members)</code> in Lab 1.1 or <code>filter_by_category(expenses, category)</code> in Lab 1.2, then write one new <code>pytest</code> test of your own.</p>
-    <div class="note-box">Morning notes &amp; questions for mentors:</div>
   </div>
 
   <div class="page-break"></div>

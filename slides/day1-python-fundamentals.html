@@ -299,13 +299,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
+      width: fit-content;
+      min-width: 32px;
       height: 30px;
+      padding: 0 10px;
       border-radius: 8px;
       background: var(--py-blue);
       color: #fff;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .hero-pills {
@@ -478,10 +480,10 @@
         <p class="lead">Every 90-minute block pairs a focused 20-25 minute walkthrough with 65-70 minutes of guided coding and automated pytest checks.</p>
         <div class="flow-row">
           <div class="flow-step">
-            <span class="step-num">1.1</span>
-            <h3>Syntax &amp; Data Structures</h3>
-            <p class="metric-sub">09:00 - 10:30 · Strings, lists, dictionaries, sets, and clean text formatting.</p>
-            <p class="metric-sub"><strong>Build:</strong> Jos Tech Member Directory.</p>
+            <span class="step-num">0 + 1.1</span>
+            <h3>First Steps &amp; Data Structures</h3>
+            <p class="metric-sub">09:00 - 10:30 · Gentle 30m zero-experience warmup (<code class="inline">print</code>, <code class="inline">if</code>, <code class="inline">for</code>) then strings, lists, dicts, and sets.</p>
+            <p class="metric-sub"><strong>Build:</strong> First Python Scripts + Directory.</p>
           </div>
           <div class="flow-step">
             <span class="step-num">1.2</span>
@@ -812,7 +814,7 @@ Forecast:
         </div>
       </div>
       <div class="footer">
-        <span>All 21 Day 1 tests run offline with zero API keys</span>
+        <span>All 25 Day 1 tests run offline with zero API keys</span>
         <span>11 / 12</span>
       </div>
     </section>
