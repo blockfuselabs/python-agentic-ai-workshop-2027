@@ -3,6 +3,7 @@
 **Python and Agentic AI Workshop 2027**  
 **Blockfuse Labs | Jos, Plateau State, Nigeria | June 11-12, 2027**
 
+> **Live Sponsorship Webpage:** [blockfuselabs.github.io/python-agentic-ai-workshop-2027](https://blockfuselabs.github.io/python-agentic-ai-workshop-2027/)  
 > **Download the presentation deck:** [Sponsorship Prospectus (PDF)](sponsorship-prospectus.pdf)
 
 ## About the Workshop

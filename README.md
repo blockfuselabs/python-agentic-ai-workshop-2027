@@ -23,7 +23,7 @@ The workshop is a free, two-day, in-person program for 40 aspiring developers, u
 | Day 1 Presentation Deck | [PDF](slides/day1-python-fundamentals.pdf) | 12 widescreen slides covering Python syntax, data structures, functions, debugging, and APIs |
 | Day 2 Presentation Deck | [PDF](slides/day2-agentic-ai-python.pdf) | 12 widescreen slides covering LLM clients, tool calling, agent loops, pytest, and GitHub publishing |
 | Participant Exercise Workbook | [Printable A4 PDF](workbook/python-agentic-ai-workbook-2027.pdf) | Print-ready lab guide with exercises, setup steps, cheat sheets, and two-day schedule |
-| Sponsorship Prospectus | [PDF](for-sponsors/sponsorship-prospectus.pdf) / [Guide](for-sponsors/README.md) | Sponsor tiers, in-kind partnership options, impact goals, and community standards |
+| Sponsorship Prospectus | [Webpage](https://blockfuselabs.github.io/python-agentic-ai-workshop-2027/) / [PDF](for-sponsors/sponsorship-prospectus.pdf) | Sponsor tiers, in-kind partnership options, impact goals, and community standards |
 
 ## Curriculum Map
 
