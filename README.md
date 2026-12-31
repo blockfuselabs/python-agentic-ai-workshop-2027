@@ -23,6 +23,7 @@ The workshop is a free, two-day, in-person program for 40 aspiring developers, u
 | Day 1 Presentation Deck | [PDF](slides/day1-python-fundamentals.pdf) | 12 widescreen slides covering Python syntax, data structures, functions, debugging, and APIs |
 | Day 2 Presentation Deck | [PDF](slides/day2-agentic-ai-python.pdf) | 12 widescreen slides covering LLM clients, tool calling, agent loops, pytest, and GitHub publishing |
 | Participant Exercise Workbook | [Printable A4 PDF](workbook/python-agentic-ai-workbook-2027.pdf) | Print-ready lab guide with exercises, setup steps, cheat sheets, and two-day schedule |
+| Sponsorship Prospectus | [PDF](for-sponsors/sponsorship-prospectus.pdf) / [Guide](for-sponsors/README.md) | Sponsor tiers, in-kind partnership options, impact goals, and community standards |
 
 ## Curriculum Map
 
@@ -83,6 +84,7 @@ On macOS and Linux, `WORKSHOP_MODE=starter pytest <module-folder>` is also suppo
 - [Full Hour-by-Hour Schedule](docs/schedule.md)
 - [Beginner Setup Guide (Windows, macOS, Linux)](docs/setup-guide.md)
 - [Publishing Your Capstone Project to GitHub](docs/github-publishing-guide.md)
+- [Sponsorship Prospectus (`for-sponsors/`)](for-sponsors/README.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 
 ## Accessibility & Community Reuse
