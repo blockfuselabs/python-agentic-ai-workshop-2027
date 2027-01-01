@@ -40,3 +40,26 @@ Watch the multi-step agent run live offline:
 ```bash
 python day2-agentic-ai-python/03-agent-workflow/starter/agent.py
 ```
+
+## Run the End-to-End Live LLM Agent Demo
+
+[`solution/live_agent_demo.py`](solution/live_agent_demo.py) connects the `OpenAICompatibleClient` from Module 2.1 with `SimpleAgent` and three validated Python tools (`get_city_weather`, `estimate_workshop_budget`, and `lookup_python_topic`).
+
+Run immediately offline (uses the deterministic demo client with zero API cost):
+
+```bash
+python day2-agentic-ai-python/03-agent-workflow/solution/live_agent_demo.py
+```
+
+Run with a live LLM API (see [`.env.example`](../../.env.example)):
+
+```bash
+LLM_API_KEY="your-api-key" python day2-agentic-ai-python/03-agent-workflow/solution/live_agent_demo.py
+```
+
+Or run against a free local Ollama server with no API key:
+
+```bash
+LLM_BASE_URL="http://localhost:11434/v1/chat/completions" LLM_MODEL="llama3.2" \
+  python day2-agentic-ai-python/03-agent-workflow/solution/live_agent_demo.py
+```

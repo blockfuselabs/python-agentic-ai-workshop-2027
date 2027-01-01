@@ -79,10 +79,24 @@ pytest --starter day1-python-fundamentals/01-syntax-and-data-structures
 
 On macOS and Linux, `WORKSHOP_MODE=starter pytest <module-folder>` is also supported.
 
+### Run the Functional Python AI Agent Example
+
+To see a complete Plan-Act-Observe AI agent connecting an LLM client to validated Python tools (`get_city_weather`, `estimate_workshop_budget`, and `lookup_python_topic`), run:
+
+```bash
+# Runs immediately offline using the built-in mock LLM
+python day2-agentic-ai-python/03-agent-workflow/solution/live_agent_demo.py
+
+# Or connect any live OpenAI-compatible API (see .env.example)
+LLM_API_KEY="your-api-key" python day2-agentic-ai-python/03-agent-workflow/solution/live_agent_demo.py
+```
+
 ## Workshop Guides
 
 - [Full Hour-by-Hour Schedule](docs/schedule.md)
 - [Beginner Setup Guide (Windows, macOS, Linux)](docs/setup-guide.md)
+- [Live LLM Environment Template (`.env.example`)](.env.example)
+- [Capstone Project & 100-Point Assessment Criteria](day2-agentic-ai-python/04-testing-and-github-capstone/README.md#assessment-criteria)
 - [Publishing Your Capstone Project to GitHub](docs/github-publishing-guide.md)
 - [Sponsorship Prospectus (`for-sponsors/`)](for-sponsors/README.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)

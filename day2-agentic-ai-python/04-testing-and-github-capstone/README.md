@@ -43,6 +43,22 @@ Run the interactive demo:
 python day2-agentic-ai-python/04-testing-and-github-capstone/starter/study_assistant.py
 ```
 
+## Assessment Criteria
+
+Mentors review each participant's capstone repository and 2-minute live demo using the 100-point rubric below. A score of **75 points or higher** with a passing `pytest` suite and public GitHub repository earns the Workshop Completion Certificate.
+
+| Criterion | Weight | What Mentors Check |
+| --- | --- | --- |
+| **Core Functionality & Automated Tests** | 30 pts | `TaskStore` persists tasks to JSON reliably, `build_study_plan()` calculates accurate schedules, and all `pytest` unit tests pass without skipping assertions. |
+| **Agent Tool Routing & Prompt Handling** | 25 pts | Natural-language prompts route cleanly to the right Python tool (`add`, `complete`, `list`, `plan`) and return structured, readable responses instead of hardcoded stubs. |
+| **Input Validation & Error Handling** | 20 pts | Empty topics, non-positive hours/days, missing task IDs, and unrecognized prompts are handled gracefully with clear `ValueError` checks or guidance rather than unhandled tracebacks. |
+| **Code Clarity & Documentation** | 15 pts | Clean modular functions, type hints, docstrings, a clear repository `README.md` with setup steps, and no hardcoded secrets or API keys committed. |
+| **GitHub Publishing & Live Demo** | 10 pts | Public GitHub repository pushed with meaningful commit history, MIT or open-source license, and a clear 2-minute demonstration explaining how the agent works. |
+
+### Optional Stretch Challenge (Live LLM Integration)
+
+Participants who finish early can swap in `OpenAICompatibleClient` from [Module 2.1](../01-llm-apis-in-python/solution/llm_client.py) and `SimpleAgent` from [Module 2.3](../03-agent-workflow/solution/live_agent_demo.py) so natural-language study planning runs against a live OpenAI-compatible or local Ollama model while keeping the same validated `TaskStore` tools.
+
 ## Ship to GitHub
 
 Once all tests pass, follow the [GitHub Publishing Guide](../../docs/github-publishing-guide.md) to push your project live and present a 2-minute demo during the workshop showcase!
